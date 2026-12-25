@@ -121,13 +121,8 @@ const currentYear = new Date().getFullYear();
             >
               Send message
             </button>
-            <p
-              id="contact-status"
-              role="status"
-              aria-live="polite"
-              class="text-[0.88rem] text-[var(--color-abyss-muted)]"
-            >
-              Delivered directly via Formspree.
+            <p class="text-[0.88rem] text-[var(--color-abyss-muted)]">
+              Delivered via Formspree.
             </p>
           </div>
         </form>
@@ -172,43 +167,4 @@ const currentYear = new Date().getFullYear();
   }
   updateAthensTime();
   setInterval(updateAthensTime, 30000);
-
-  // Enhanced Formspree JSON submission with clear feedback
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
-  const statusEl = document.getElementById('contact-status');
-
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!submitBtn || !statusEl) return;
-
-    const originalText = submitBtn.textContent || 'Send message';
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
-    statusEl.textContent = 'Submitting your message...';
-    statusEl.className = 'text-[0.88rem] text-[var(--color-abyss-muted)]';
-
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      });
-
-      if (response.ok) {
-        form.reset();
-        statusEl.textContent = 'Message sent. Thanks for reaching out — I will reply by email.';
-        statusEl.className = 'text-[0.88rem] font-medium text-[var(--color-teal-bright)]';
-      } else {
-        statusEl.textContent = 'Delivery failed. Please retry or email vasilis6194@gmail.com directly.';
-        statusEl.className = 'text-[0.88rem] font-medium text-[#F4A28C]';
-      }
-    } catch {
-      statusEl.textContent = 'Network error. Check your connection or email vasilis6194@gmail.com.';
-      statusEl.className = 'text-[0.88rem] font-medium text-[#F4A28C]';
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalText;
-    }
-  });
 </script>
