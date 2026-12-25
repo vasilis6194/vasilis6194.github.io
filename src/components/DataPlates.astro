@@ -1,0 +1,168 @@
+---
+import { RFM_SEGMENTS } from '../data/portfolio';
+---
+
+<section class="pb-16 md:pb-24">
+  <div class="container-monograph">
+    <!-- Plate 4 (Full-Width Reversed Editorial Spread): RFM Customer Segmentation -->
+    <article class="plate-frame overflow-hidden">
+      <div class="grid items-stretch lg:grid-cols-12">
+        <!-- Left (5 cols): Editorial Breakdown & Links -->
+        <div class="flex flex-col justify-between border-b hairline p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-10">
+          <div>
+            <p class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">
+              3,911 retail accounts · K-Means RFM
+            </p>
+            <h3 class="mt-2.5 font-[var(--font-display)] text-[clamp(1.55rem,2.3vw,2.05rem)] font-medium leading-[1.16] tracking-[-0.02em] text-[var(--color-ink)]">
+              RFM Customer Segmentation for Retail
+            </h3>
+
+            <p class="mt-4 text-[0.98rem] leading-[1.64] text-[var(--color-ink-muted)]">
+              Transformed transactional invoice data into Recency, Frequency, and Monetary features and segmented 3,911
+              retail accounts into four behavioral cohorts. The published Power BI report surfaced an immediate
+              retention priority: the 14.2% of customers flagged at Churn Risk account for €1.00M, the largest revenue
+              block across the entire store.
+            </p>
+          </div>
+
+          <div class="mt-8 space-y-4 border-t hairline pt-6">
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="https://app.powerbi.com/view?r=eyJrIjoiZGU5NDYyODgtMTc3NC00OTZiLWFkN2ItNDlmOTA3MjBjMGRjIiwidCI6IjI1Y2UwMjYxLWJiZDYtNDljZC1hMWUyLTU0MjYwODg2ZDE1OSJ9"
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-teal)] px-5 py-2.5 text-[0.88rem] font-medium text-[var(--color-plate)] transition-colors hover:bg-[var(--color-teal-deep)]"
+              >
+                <span>Open Power BI report</span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+              <a
+                href="https://github.com/vasilis6194/Customer-Segmentation-Retail-Shop"
+                target="_blank"
+                rel="noreferrer"
+                class="text-[0.92rem] font-semibold text-[var(--color-ink)] underline decoration-[rgba(20,29,33,0.3)] hover:text-[var(--color-teal)]"
+              >
+                GitHub repository
+              </a>
+            </div>
+            <span class="block font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
+              Python · Pandas · Scikit-learn · Matplotlib · Power BI
+            </span>
+          </div>
+        </div>
+
+        <!-- Right (7 cols): Verified Interactive RFM Data Plate -->
+        <div class="flex flex-col justify-between bg-[var(--color-paper)] p-6 sm:p-8 lg:col-span-7 lg:p-10">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-4">
+              <span id="rfm-chart-caption" class="text-[0.94rem] font-semibold text-[var(--color-ink)]">
+                Monetary value by cluster (€ millions)
+              </span>
+              <div class="flex gap-1.5" role="group" aria-label="Switch RFM chart metric">
+                <button
+                  type="button"
+                  data-rfm-metric="monetary"
+                  aria-pressed="true"
+                  class="rfm-btn rounded-full bg-[var(--color-ink)] px-3.5 py-1.5 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-plate)] transition-colors"
+                >
+                  Revenue (€M)
+                </button>
+                <button
+                  type="button"
+                  data-rfm-metric="customers"
+                  aria-pressed="false"
+                  class="rfm-btn rounded-full border hairline bg-[var(--color-plate)] px-3.5 py-1.5 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)]"
+                >
+                  Customer share
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-5" id="rfm-bars">
+              {
+                RFM_SEGMENTS.map((seg, i) => (
+                  <div
+                    class="rfm-row"
+                    data-monetary={seg.monetaryEurM}
+                    data-customers={seg.customers}
+                    data-share={seg.sharePct}
+                  >
+                    <div class="mb-1.5 flex items-baseline justify-between gap-2 text-[0.92rem]">
+                      <span class="font-semibold text-[var(--color-ink)]">{seg.name}</span>
+                      <span class="rfm-value font-[var(--font-mono)] text-[0.86rem] font-medium text-[var(--color-ink)] tabular-nums">
+                        €{seg.monetaryEurM.toFixed(2)}M ({seg.sharePct}%)
+                      </span>
+                    </div>
+                    <div class="h-3 w-full overflow-hidden rounded-full bg-[rgba(20,29,33,0.09)]">
+                      <div
+                        class="rfm-bar h-full rounded-full transition-[width] duration-300 ease-out"
+                        style={`width: ${Math.round((seg.monetaryEurM / 1.0) * 100)}%; background-color: ${i === 0 ? '#176270' : i === 1 ? '#2F7F8E' : i === 2 ? '#5A9AA6' : '#8FA4AA'};`}
+                      />
+                    </div>
+                    <p class="mt-1.5 text-[0.84rem] text-[var(--color-ink-soft)]">
+                      {seg.note}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <p class="mt-6 border-t hairline pt-4 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
+            Verified figures from the published retail RFM Power BI report (€3.47M total across 3,911 customers).
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  const rfmButtons = document.querySelectorAll<HTMLButtonElement>('[data-rfm-metric]');
+  const rfmCaption = document.getElementById('rfm-chart-caption');
+  const rfmRows = document.querySelectorAll<HTMLElement>('.rfm-row');
+
+  rfmButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const metric = btn.dataset.rfmMetric;
+      if (!metric) return;
+
+      rfmButtons.forEach((b) => {
+        const active = b.dataset.rfmMetric === metric;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-[var(--color-ink)]', active);
+        b.classList.toggle('text-[var(--color-plate)]', active);
+        b.classList.toggle('bg-[var(--color-plate)]', !active);
+        b.classList.toggle('text-[var(--color-ink-muted)]', !active);
+        b.classList.toggle('border', !active);
+        b.classList.toggle('hairline', !active);
+      });
+
+      if (rfmCaption) {
+        rfmCaption.textContent =
+          metric === 'monetary'
+            ? 'Monetary value by cluster (€ millions)'
+            : 'Customer headcount & share by cluster (n = 3,911)';
+      }
+
+      rfmRows.forEach((row) => {
+        const bar = row.querySelector<HTMLElement>('.rfm-bar');
+        const val = row.querySelector<HTMLElement>('.rfm-value');
+        const monetary = Number(row.dataset.monetary);
+        const customers = Number(row.dataset.customers);
+        const share = Number(row.dataset.share);
+
+        if (metric === 'monetary') {
+          if (bar) bar.style.width = `${Math.round((monetary / 1.0) * 100)}%`;
+          if (val) val.textContent = `€${monetary.toFixed(2)}M (${share}%)`;
+        } else {
+          if (bar) bar.style.width = `${Math.round((customers / 1997) * 100)}%`;
+          if (val) val.textContent = `${customers.toLocaleString('en-US')} (${share}%)`;
+        }
+      });
+    });
+  });
+</script>

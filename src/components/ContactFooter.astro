@@ -1,0 +1,214 @@
+---
+import { PROFILE } from '../data/portfolio';
+const currentYear = new Date().getFullYear();
+---
+
+<footer id="contact" class="surface-dark bg-[var(--color-abyss)] pt-20 pb-12 text-[var(--color-abyss-ink)] md:pt-26">
+  <div class="container-monograph">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <!-- Left: Direct Contact Channels -->
+      <div class="lg:col-span-5">
+        <h2 class="font-[var(--font-display)] text-[clamp(2rem,3.6vw,2.9rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--color-abyss-ink)]">
+          Let&rsquo;s build something grounded in data.
+        </h2>
+
+        <p class="mt-5 max-w-[44ch] text-[1rem] leading-[1.64] text-[var(--color-abyss-muted)]">
+          Reach out for collaborations on applied machine learning, marketing analytics pipelines, or AI agent
+          workflows.
+        </p>
+
+        <dl class="mt-9 space-y-4 border-t hairline-dark pt-7 text-[0.94rem]">
+          <div>
+            <dt class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-abyss-muted)]">Email</dt>
+            <dd class="mt-0.5">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                class="font-medium text-[var(--color-abyss-ink)] underline decoration-[rgba(242,240,234,0.3)] hover:text-[var(--color-teal-bright)]"
+              >
+                {PROFILE.email}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-abyss-muted)]">Profiles</dt>
+            <dd class="mt-1 flex flex-wrap gap-5">
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                class="font-medium text-[var(--color-teal-bright)] underline decoration-[rgba(77,179,197,0.35)] hover:text-[var(--color-abyss-ink)]"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                class="font-medium text-[var(--color-teal-bright)] underline decoration-[rgba(77,179,197,0.35)] hover:text-[var(--color-abyss-ink)]"
+              >
+                GitHub (@vasilis6194)
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-abyss-muted)]">Location</dt>
+            <dd class="mt-0.5 font-[var(--font-mono)] text-[0.85rem] text-[var(--color-abyss-ink)]">
+              Athens, Greece · <span id="athens-time" class="tabular-nums">EET</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Right: Accessible Formspree Form -->
+      <div class="lg:col-span-7">
+        <form
+          id="contact-form"
+          action={PROFILE.formspreeAction}
+          method="POST"
+          class="plate-frame-dark p-6 sm:p-8"
+        >
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="contact-name" class="mb-2 block text-[0.88rem] font-medium text-[var(--color-abyss-ink)]">
+                Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Your name"
+                class="w-full rounded-lg border hairline-dark bg-[var(--color-abyss)] px-4 py-3 text-[0.95rem] text-[var(--color-abyss-ink)] placeholder:text-[#7E969E] transition-colors focus:border-[var(--color-teal-bright)] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="contact-email" class="mb-2 block text-[0.88rem] font-medium text-[var(--color-abyss-ink)]">
+                Email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@company.com"
+                class="w-full rounded-lg border hairline-dark bg-[var(--color-abyss)] px-4 py-3 text-[0.95rem] text-[var(--color-abyss-ink)] placeholder:text-[#7E969E] transition-colors focus:border-[var(--color-teal-bright)] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label for="contact-message" class="mb-2 block text-[0.88rem] font-medium text-[var(--color-abyss-ink)]">
+              Message
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="5"
+              required
+              placeholder="Tell me about the problem, dataset, or project you have in mind."
+              class="w-full resize-y rounded-lg border hairline-dark bg-[var(--color-abyss)] px-4 py-3 text-[0.95rem] text-[var(--color-abyss-ink)] placeholder:text-[#7E969E] transition-colors focus:border-[var(--color-teal-bright)] focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="submit"
+              id="contact-submit"
+              class="inline-flex items-center gap-2 rounded-full bg-[var(--color-teal)] px-6 py-3 text-[0.95rem] font-semibold text-[var(--color-plate)] transition-colors hover:bg-[var(--color-teal-bright)] hover:text-[var(--color-abyss)] disabled:opacity-60"
+            >
+              Send message
+            </button>
+            <p
+              id="contact-status"
+              role="status"
+              aria-live="polite"
+              class="text-[0.88rem] text-[var(--color-abyss-muted)]"
+            >
+              Delivered directly via Formspree.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Colophon -->
+    <div class="mt-16 flex flex-col gap-4 border-t hairline-dark pt-8 text-[0.86rem] text-[var(--color-abyss-muted)] md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-3">
+        <img
+          src="/images/brand/monogram-hq.png"
+          alt="VK monogram"
+          width="28"
+          height="28"
+          class="h-7 w-7 object-contain"
+        />
+        <span>&copy; {currentYear} {PROFILE.name}</span>
+      </div>
+      <p class="max-w-[56ch] text-[0.84rem] italic text-[var(--color-abyss-muted)]">
+        {PROFILE.personalClosing}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Live Athens clock
+  const athensEl = document.getElementById('athens-time');
+  function updateAthensTime() {
+    if (!athensEl) return;
+    try {
+      const formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Athens',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZoneName: 'short',
+      });
+      athensEl.textContent = formatter.format(new Date());
+    } catch {
+      athensEl.textContent = 'EET';
+    }
+  }
+  updateAthensTime();
+  setInterval(updateAthensTime, 30000);
+
+  // Enhanced Formspree JSON submission with clear feedback
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('contact-status');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!submitBtn || !statusEl) return;
+
+    const originalText = submitBtn.textContent || 'Send message';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    statusEl.textContent = 'Submitting your message...';
+    statusEl.className = 'text-[0.88rem] text-[var(--color-abyss-muted)]';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        form.reset();
+        statusEl.textContent = 'Message sent. Thanks for reaching out — I will reply by email.';
+        statusEl.className = 'text-[0.88rem] font-medium text-[var(--color-teal-bright)]';
+      } else {
+        statusEl.textContent = 'Delivery failed. Please retry or email vasilis6194@gmail.com directly.';
+        statusEl.className = 'text-[0.88rem] font-medium text-[#F4A28C]';
+      }
+    } catch {
+      statusEl.textContent = 'Network error. Check your connection or email vasilis6194@gmail.com.';
+      statusEl.className = 'text-[0.88rem] font-medium text-[#F4A28C]';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  });
+</script>

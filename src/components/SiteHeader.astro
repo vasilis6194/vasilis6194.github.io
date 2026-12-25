@@ -1,0 +1,104 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<header class="sticky top-0 z-40 border-b hairline bg-[var(--color-paper)]/95 backdrop-blur-sm">
+  <div class="container-monograph flex h-18 items-center justify-between gap-6">
+    <a
+      href="#top"
+      class="group inline-flex items-center gap-3 text-[var(--color-ink)] no-underline"
+      aria-label="Vasilis Katsikas — Home"
+    >
+      <img
+        src="/images/brand/monogram-hq.png"
+        alt="VK monogram"
+        width="34"
+        height="34"
+        class="h-8 w-8 object-contain transition-transform duration-200 group-hover:scale-105"
+      />
+      <span class="font-[var(--font-display)] text-[1.06rem] font-semibold tracking-[-0.015em]">
+        {PROFILE.name}
+      </span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-8 md:flex">
+      <a
+        href="#work"
+        class="text-[0.95rem] font-medium text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)]"
+      >
+        Work
+      </a>
+      <a
+        href="#demos"
+        class="text-[0.95rem] font-medium text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)]"
+      >
+        Demos
+      </a>
+      <a
+        href="#about"
+        class="text-[0.95rem] font-medium text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)]"
+      >
+        About
+      </a>
+      <a
+        href="#contact"
+        class="inline-flex items-center rounded-full bg-[var(--color-ink)] px-4 py-2 text-[0.9rem] font-medium text-[var(--color-plate)] transition-colors hover:bg-[var(--color-teal)]"
+      >
+        Contact
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav-panel"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-lg border hairline text-[var(--color-ink)] md:hidden"
+    >
+      <span class="sr-only">Toggle navigation menu</span>
+      <svg id="icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+      <svg id="icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-nav-panel" class="hidden border-t hairline bg-[var(--color-paper)] md:hidden">
+    <nav aria-label="Mobile navigation" class="container-monograph flex flex-col gap-1 py-4">
+      <a href="#work" class="mobile-nav-link rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-ink)] hover:bg-[var(--color-linen)]">Work</a>
+      <a href="#demos" class="mobile-nav-link rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-ink)] hover:bg-[var(--color-linen)]">Demos</a>
+      <a href="#about" class="mobile-nav-link rounded-lg px-3 py-2.5 text-base font-medium text-[var(--color-ink)] hover:bg-[var(--color-linen)]">About</a>
+      <a href="#contact" class="mobile-nav-link mt-2 inline-flex justify-center rounded-full bg-[var(--color-ink)] px-4 py-2.5 text-base font-medium text-[var(--color-plate)]">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const navPanel = document.getElementById('mobile-nav-panel');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function setMenuOpen(isOpen: boolean) {
+    if (!toggleBtn || !navPanel || !iconOpen || !iconClose) return;
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    navPanel.classList.toggle('hidden', !isOpen);
+    iconOpen.classList.toggle('hidden', isOpen);
+    iconClose.classList.toggle('hidden', !isOpen);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!expanded);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

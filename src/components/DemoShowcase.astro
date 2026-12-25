@@ -1,0 +1,107 @@
+---
+import { VIDEO_DEMOS } from '../data/portfolio';
+---
+
+<section id="demos" class="surface-dark bg-[var(--color-abyss)] py-20 text-[var(--color-abyss-ink)] md:py-28">
+  <div class="container-monograph">
+    <div class="mb-12">
+      <h2 class="font-[var(--font-display)] text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-abyss-ink)]">
+        Recorded project demos
+      </h2>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-2">
+      {
+        VIDEO_DEMOS.map((demo) => (
+          <article class="plate-frame-dark flex flex-col overflow-hidden">
+            <div
+              class="yt-facade relative aspect-video w-full overflow-hidden bg-[#0A1215]"
+              data-video-id={demo.id}
+              data-video-title={demo.title}
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${demo.id}/hqdefault.jpg`}
+                alt={`Video thumbnail for ${demo.title}`}
+                loading="lazy"
+                class="h-full w-full object-cover opacity-88 transition-transform duration-300 ease-out hover:scale-[1.02]"
+              />
+              <button
+                type="button"
+                class="yt-play-btn absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[rgba(16,27,31,0.36)] p-6 transition-colors hover:bg-[rgba(16,27,31,0.2)]"
+                aria-label={`Play video: ${demo.title}`}
+              >
+                <span class="flex h-15 w-15 items-center justify-center rounded-full bg-[var(--color-teal)] text-[var(--color-plate)] shadow-lg transition-transform duration-200 hover:scale-105">
+                  <svg class="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.14v14l11-7-11-7Z"></path>
+                  </svg>
+                </span>
+                <span class="rounded-full bg-[rgba(16,27,31,0.82)] px-4 py-1.5 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-abyss-ink)]">
+                  Load YouTube demo
+                </span>
+              </button>
+            </div>
+
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal-bright)]">
+                  {demo.context}
+                </p>
+                <h3 class="mt-2 font-[var(--font-display)] text-[1.4rem] font-medium leading-[1.22] text-[var(--color-abyss-ink)]">
+                  {demo.title}
+                </h3>
+                <p class="mt-3 text-[0.94rem] leading-[1.6] text-[var(--color-abyss-muted)]">
+                  {demo.description}
+                </p>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-5 border-t hairline-dark pt-4 text-[0.88rem]">
+                <a
+                  href={`https://www.youtube.com/watch?v=${demo.id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="font-medium text-[var(--color-teal-bright)] underline decoration-[rgba(77,179,197,0.4)] hover:text-[var(--color-abyss-ink)]"
+                >
+                  Open on YouTube
+                </a>
+                {demo.repoUrl && (
+                  <a
+                    href={demo.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="font-medium text-[var(--color-abyss-muted)] underline decoration-[rgba(164,184,191,0.3)] hover:text-[var(--color-abyss-ink)]"
+                  >
+                    Source code
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const facades = document.querySelectorAll<HTMLElement>('.yt-facade');
+  facades.forEach((facade) => {
+    const playBtn = facade.querySelector<HTMLButtonElement>('.yt-play-btn');
+    playBtn?.addEventListener('click', () => {
+      const id = facade.dataset.videoId;
+      const title = facade.dataset.videoTitle || 'Project demo video';
+      if (!id) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.className = 'h-full w-full border-0';
+
+      facade.innerHTML = '';
+      facade.appendChild(iframe);
+    });
+  });
+</script>
