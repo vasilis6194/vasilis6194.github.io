@@ -1,0 +1,244 @@
+---
+---
+
+<section class="py-16 md:py-24">
+  <div class="container-monograph">
+    <div class="grid items-stretch gap-8 lg:grid-cols-12">
+      <!-- Plate 2 (7 cols): Hospitality Predictive Analytics -->
+      <article class="plate-frame flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+        <div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-[var(--font-display)] text-[clamp(1.45rem,2.2vw,1.9rem)] font-medium leading-[1.18] tracking-[-0.02em] text-[var(--color-ink)]">
+              Hospitality Cancellations &amp; ADR Forecasting
+            </h3>
+            <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">
+              AWS EC2 · FastAPI · Optuna
+            </span>
+          </div>
+
+          <p class="mt-4 max-w-[60ch] text-[0.98rem] leading-[1.62] text-[var(--color-ink-muted)]">
+            End-to-end machine learning pipeline predicting hotel booking cancellations and forecasting Average Daily
+            Rate (ADR). Features Optuna hyperparameter tuning and outlier handling behind a containerized FastAPI,
+            React, Docker, and Nginx stack with Let&rsquo;s Encrypt SSL on AWS EC2.
+          </p>
+
+          <!-- Interactive Scenario Explorer (flat hairline layout, zero nested cards) -->
+          <div class="mt-7 border-t hairline pt-5">
+            <div class="flex items-center justify-between gap-2 pb-3">
+              <span class="text-[0.9rem] font-semibold text-[var(--color-ink)]">
+                Booking Risk &amp; ADR Explorer
+              </span>
+              <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
+                Illustrative
+              </span>
+            </div>
+
+            <div class="mt-2 grid gap-5 sm:grid-cols-12">
+              <div class="space-y-4 sm:col-span-7">
+                <div>
+                  <div class="mb-1.5 flex items-center justify-between text-[0.88rem]">
+                    <label for="sim-lead-time" class="text-[var(--color-ink-muted)]">Booking lead time</label>
+                    <span id="sim-lead-readout" class="font-[var(--font-mono)] font-medium text-[var(--color-ink)] tabular-nums">
+                      65 days
+                    </span>
+                  </div>
+                  <input
+                    id="sim-lead-time"
+                    type="range"
+                    min="1"
+                    max="240"
+                    value="65"
+                    class="monograph-range"
+                  />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="sim-season" class="mb-1 block text-[0.85rem] text-[var(--color-ink-muted)]">Season</label>
+                    <select
+                      id="sim-season"
+                      class="w-full rounded-lg border hairline bg-[var(--color-paper)] px-3 py-2 text-[0.88rem] text-[var(--color-ink)]"
+                    >
+                      <option value="peak">Peak Summer</option>
+                      <option value="shoulder" selected>Shoulder</option>
+                      <option value="low">Off-Peak</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="sim-deposit" class="mb-1 block text-[0.85rem] text-[var(--color-ink-muted)]">Deposit policy</label>
+                    <select
+                      id="sim-deposit"
+                      class="w-full rounded-lg border hairline bg-[var(--color-paper)] px-3 py-2 text-[0.88rem] text-[var(--color-ink)]"
+                    >
+                      <option value="none" selected>No deposit</option>
+                      <option value="refundable">Refundable</option>
+                      <option value="nonref">Non-refundable</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col justify-center gap-4 border-t hairline pt-4 sm:col-span-5 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
+                <div>
+                  <span class="block text-[0.8125rem] text-[var(--color-ink-soft)]">Cancellation risk</span>
+                  <span id="sim-cancel-val" class="mt-0.5 block font-[var(--font-mono)] text-[1.5rem] font-semibold text-[var(--color-teal)] tabular-nums">
+                    32%
+                  </span>
+                </div>
+                <div class="border-t hairline pt-3">
+                  <span class="block text-[0.8125rem] text-[var(--color-ink-soft)]">Illustrative ADR</span>
+                  <span id="sim-adr-val" class="mt-0.5 block font-[var(--font-mono)] text-[1.5rem] font-semibold text-[var(--color-ink)] tabular-nums">
+                    €160
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-4 text-[0.8125rem] leading-[1.45] text-[var(--color-ink-soft)]">
+              Demonstrates directional sensitivity modeled by the FastAPI service; not connected to live AWS inference.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t hairline pt-5">
+          <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
+            Optuna · FastAPI · React · Docker · Nginx · AWS EC2
+          </span>
+          <a
+            href="https://github.com/vasilis6194/hotel-booking-prediction"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[0.92rem] font-semibold text-[var(--color-teal)] underline decoration-[rgba(23,98,112,0.35)] transition-colors hover:text-[var(--color-teal-deep)] hover:decoration-[var(--color-teal-deep)]"
+          >
+            <span>View on GitHub</span>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Plate 3 (5 cols): Churnflix Bank Churn Prediction -->
+      <article class="plate-frame flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+        <div>
+          <h3 class="font-[var(--font-display)] text-[clamp(1.45rem,2.2vw,1.9rem)] font-medium leading-[1.18] tracking-[-0.02em] text-[var(--color-ink)]">
+            Churnflix: Bank Churn Prediction App
+          </h3>
+
+          <p class="mt-4 text-[0.98rem] leading-[1.62] text-[var(--color-ink-muted)]">
+            Full-stack banking retention application trained with XGBoost to flag customers likely to exit. Pairs a
+            React analytics and prediction frontend with a FastAPI inference service packaged in Docker Compose.
+          </p>
+
+          <!-- Verified Class Balance Specimen -->
+          <div class="mt-7 border-t hairline pt-5">
+            <span class="block text-[0.9rem] font-semibold text-[var(--color-ink)]">
+              Observed dataset retention split
+            </span>
+            <p class="mt-1 text-[0.86rem] text-[var(--color-ink-soft)]">
+              Class imbalance handled during XGBoost training and surfaced inside the analytics view.
+            </p>
+
+            <div class="mt-4 flex h-4 w-full overflow-hidden rounded-full bg-[rgba(20,29,33,0.1)]" role="img" aria-label="79.6 percent retained customers versus 20.4 percent churned customers">
+              <div class="h-full bg-[var(--color-ink)]" style="width: 79.6%"></div>
+              <div class="h-full bg-[var(--color-teal)]" style="width: 20.4%"></div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3 text-[0.88rem]">
+              <div>
+                <span class="inline-flex items-center gap-2 font-medium text-[var(--color-ink)]">
+                  <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-ink)]"></span>
+                  Retained
+                </span>
+                <span class="mt-0.5 block font-[var(--font-mono)] text-[1.2rem] font-semibold text-[var(--color-ink)] tabular-nums">
+                  79.6%
+                </span>
+              </div>
+              <div>
+                <span class="inline-flex items-center gap-2 font-medium text-[var(--color-teal)]">
+                  <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-teal)]"></span>
+                  Churned
+                </span>
+                <span class="mt-0.5 block font-[var(--font-mono)] text-[1.2rem] font-semibold text-[var(--color-teal)] tabular-nums">
+                  20.4%
+                </span>
+              </div>
+            </div>
+
+            <dl class="mt-5 space-y-2 border-t hairline pt-4 font-[var(--font-mono)] text-[0.8125rem]">
+              <div class="flex justify-between gap-2">
+                <dt class="text-[var(--color-ink-soft)]">Model</dt>
+                <dd class="text-[var(--color-ink)]">XGBoost classifier</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-[var(--color-ink-soft)]">API + UI</dt>
+                <dd class="text-[var(--color-ink)]">FastAPI + React</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-[var(--color-ink-soft)]">Runtime</dt>
+                <dd class="text-[var(--color-ink)]">Docker Compose</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t hairline pt-5">
+          <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
+            XGBoost · React · FastAPI · Docker
+          </span>
+          <a
+            href="https://github.com/vasilis6194/Bank-Churn-Prediction-App"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[0.92rem] font-semibold text-[var(--color-teal)] underline decoration-[rgba(23,98,112,0.35)] transition-colors hover:text-[var(--color-teal-deep)] hover:decoration-[var(--color-teal-deep)]"
+          >
+            <span>View on GitHub</span>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Illustrative Hospitality Explorer
+  const leadInput = document.getElementById('sim-lead-time') as HTMLInputElement | null;
+  const seasonSelect = document.getElementById('sim-season') as HTMLSelectElement | null;
+  const depositSelect = document.getElementById('sim-deposit') as HTMLSelectElement | null;
+  const leadReadout = document.getElementById('sim-lead-readout');
+  const cancelVal = document.getElementById('sim-cancel-val');
+  const adrVal = document.getElementById('sim-adr-val');
+
+  function updateHospitalitySim() {
+    if (!leadInput || !seasonSelect || !depositSelect) return;
+    const lead = Number(leadInput.value);
+    const season = seasonSelect.value;
+    const deposit = depositSelect.value;
+
+    if (leadReadout) leadReadout.textContent = `${lead} ${lead === 1 ? 'day' : 'days'}`;
+
+    let risk = 18 + Math.min(48, Math.round(lead * 0.22));
+    if (season === 'peak') risk += 6;
+    if (season === 'low') risk -= 5;
+    if (deposit === 'refundable') risk -= 9;
+    if (deposit === 'nonref') risk -= 24;
+    risk = Math.max(5, Math.min(84, risk));
+
+    let adr = season === 'peak' ? 215 : season === 'shoulder' ? 146 : 98;
+    adr += Math.round((240 - lead) * 0.08);
+    if (deposit === 'nonref') adr -= 16;
+
+    if (cancelVal) cancelVal.textContent = `${risk}%`;
+    if (adrVal) adrVal.textContent = `€${adr}`;
+  }
+
+  leadInput?.addEventListener('input', updateHospitalitySim);
+  seasonSelect?.addEventListener('change', updateHospitalitySim);
+  depositSelect?.addEventListener('change', updateHospitalitySim);
+  updateHospitalitySim();
+</script>

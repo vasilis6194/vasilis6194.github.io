@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Literata Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #F5F3EE;
+  --color-linen: #EAE6DC;
+  --color-plate: #FDFCFA;
+  --color-ink: #141D21;
+  --color-ink-muted: #425057;
+  --color-ink-soft: #4B5A61;
+
+  --color-abyss: #101B1F;
+  --color-abyss-elevated: #16252B;
+  --color-abyss-ink: #F2F0EA;
+  --color-abyss-muted: #A4B8BF;
+
+  --color-teal: #176270;
+  --color-teal-deep: #0F4A56;
+  --color-teal-bright: #4DB3C5;
+  --color-teal-tint: #E3EFF1;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: rgba(23, 98, 112, 0.35) var(--color-paper);
+    scrollbar-width: thin;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.62;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #176270;
+    color: #FDFCFA;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-teal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .surface-dark :focus-visible {
+    outline-color: var(--color-teal-bright);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+}
+
+/* Structural editorial utilities */
+.container-monograph {
+  width: min(100% - 2.5rem, 78rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .container-monograph {
+    width: min(100% - 4rem, 78rem);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline {
+  border-color: rgba(20, 29, 33, 0.13);
+}
+
+.hairline-dark {
+  border-color: rgba(242, 240, 234, 0.15);
+}
+
+.plate-frame {
+  background-color: var(--color-plate);
+  border: 1px solid rgba(20, 29, 33, 0.13);
+  border-radius: 14px;
+}
+
+.plate-frame-dark {
+  background-color: var(--color-abyss-elevated);
+  border: 1px solid rgba(242, 240, 234, 0.14);
+  border-radius: 14px;
+}
+
+/* Authored signal flow animation for the interactive architecture diagram */
+@keyframes signalFlow {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.atlas-pulse {
+  stroke-dasharray: 42 220;
+  stroke-dashoffset: 262;
+  animation: signalFlow 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Range slider styling for the Hospitality Model Explorer */
+.monograph-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(20, 29, 33, 0.16);
+  cursor: pointer;
+}
+
+.monograph-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-teal);
+  border: 2px solid var(--color-plate);
+  box-shadow: 0 2px 6px rgba(20, 29, 33, 0.22);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.monograph-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: var(--color-teal-deep);
+}
+
+.monograph-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-teal);
+  border: 2px solid var(--color-plate);
+  box-shadow: 0 2px 6px rgba(20, 29, 33, 0.22);
+}
+
+/* Respect reduced motion across the site */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .atlas-pulse {
+    animation: none !important;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

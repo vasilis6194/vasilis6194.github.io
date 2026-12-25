@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/literata';
+import '@fontsource-variable/public-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Vasilis Katsikas — Data Scientist & Instructor',
+  description = 'Portfolio of Vasilis Katsikas, Data Scientist at Amplifyd and Data Science Instructor at Big Blue Data Academy in Athens. Predictive machine learning, automated cloud data pipelines, and multi-agent AI systems.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="icon" type="image/png" href="/images/brand/monogram-hq.png" />
+    <link rel="canonical" href="https://vkatsikas.com/" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://vkatsikas.com/images/brand/personal-logo2.png" />
+    <meta property="og:url" content="https://vkatsikas.com/" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F5F3EE" />
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--color-plate)]"
+    >
+      Skip to main content
+    </a>
+    <slot />
+  </body>
+</html>

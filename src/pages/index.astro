@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import HeroMonograph from '../components/HeroMonograph.astro';
+import FlagshipAgent from '../components/FlagshipAgent.astro';
+import FeaturedSystems from '../components/FeaturedSystems.astro';
+import DataPlates from '../components/DataPlates.astro';
+import ProjectArchive from '../components/ProjectArchive.astro';
+import DemoShowcase from '../components/DemoShowcase.astro';
+import AboutMonograph from '../components/AboutMonograph.astro';
+import ContactFooter from '../components/ContactFooter.astro';
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main id="main-content">
+    <HeroMonograph />
+    <FlagshipAgent />
+    <FeaturedSystems />
+    <DataPlates />
+    <ProjectArchive />
+    <DemoShowcase />
+    <AboutMonograph />
+  </main>
+  <ContactFooter />
+</BaseLayout>

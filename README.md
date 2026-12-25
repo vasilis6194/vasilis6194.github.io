@@ -1,11 +1,23 @@
-# My Personal Portfolio Website
+# vkatsikas.com — Vasilis Katsikas Portfolio
 
-Welcome to my personal portfolio website hosted on GitHub Pages! This site showcases my projects, skills, and professional experience.
+Personal portfolio for Vasilis Katsikas, Data Scientist at Amplifyd in Athens, Greece. Built with Astro, Tailwind CSS v4, and self-hosted variable typography (`Literata`, `Public Sans`, `JetBrains Mono`), deployed statically to GitHub Pages.
 
+## Local Development
 
-## How to View the Site
-Visit the website here: [vasilis6194.github.io](https://vasilis6194.github.io)
+```bash
+npm install
+npm run dev
+```
 
-## License
-This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
+## Production Build & Preview
 
+```bash
+npm run build
+npm run preview
+```
+
+## Deployment
+
+Merging to `main` triggers `.github/workflows/deploy.yml`, which builds `dist/` (including `public/CNAME` for `vkatsikas.com`) and publishes to GitHub Pages.
+
+> Note: Ensure **Settings -> Pages -> Build and deployment -> Source** is set to **GitHub Actions**.
