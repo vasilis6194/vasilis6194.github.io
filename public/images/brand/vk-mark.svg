@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="VK monogram">
+  <defs>
+    <!-- Outer chamfered bevel rim -->
+    <linearGradient id="rimGrad" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#537C8A" />
+      <stop offset="38%" stop-color="#1E343D" />
+      <stop offset="100%" stop-color="#070E11" />
+    </linearGradient>
+
+    <!-- Matte dark obsidian ceramic tile face -->
+    <radialGradient id="tileFace" cx="32%" cy="22%" r="82%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#1E3640" />
+      <stop offset="55%" stop-color="#111F25" />
+      <stop offset="100%" stop-color="#0A1317" />
+    </radialGradient>
+
+    <!-- Brushed warm ivory metallic face for V -->
+    <linearGradient id="vFace" x1="18" y1="35" x2="58" y2="93" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDFCFA" />
+      <stop offset="58%" stop-color="#EAE8E1" />
+      <stop offset="100%" stop-color="#C4CFD4" />
+    </linearGradient>
+
+    <!-- 3D extrusion bevel for V -->
+    <linearGradient id="vSide" x1="18" y1="35" x2="58" y2="93" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B8E95" />
+      <stop offset="100%" stop-color="#3A4E56" />
+    </linearGradient>
+
+    <!-- Brushed mineral teal metallic face for K -->
+    <linearGradient id="kFace" x1="68" y1="35" x2="110" y2="93" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#72D6E6" />
+      <stop offset="48%" stop-color="#3299AB" />
+      <stop offset="100%" stop-color="#186675" />
+    </linearGradient>
+
+    <!-- 3D extrusion bevel for K -->
+    <linearGradient id="kSide" x1="68" y1="35" x2="110" y2="93" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#145663" />
+      <stop offset="100%" stop-color="#0A333C" />
+    </linearGradient>
+
+    <!-- Subtle top-left studio sheen -->
+    <linearGradient id="sheen" x1="0" y1="0" x2="90" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.02" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Soft drop shadow under sculpted letters -->
+    <filter id="letterShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4.5" stdDeviation="3" flood-color="#030709" flood-opacity="0.72" />
+    </filter>
+
+    <clipPath id="tileClip">
+      <rect x="6" y="6" width="116" height="116" rx="26" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer sculpted bevel body -->
+  <rect x="3" y="3" width="122" height="122" rx="29" fill="url(#rimGrad)" />
+
+  <!-- Inner recessed matte tile -->
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#tileFace)" />
+
+  <!-- Top specular sheen clipped to inner tile -->
+  <g clip-path="url(#tileClip)">
+    <path d="M 0 0 L 128 0 L 128 54 C 82 68 42 52 0 74 Z" fill="url(#sheen)" />
+    <rect x="6.75" y="6.75" width="114.5" height="114.5" rx="25.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.2" />
+  </g>
+
+  <!-- Sculpted 3D VK Monogram (optically centered at 64, 64 with clean channel) -->
+  <g filter="url(#letterShadow)">
+    <!-- V extrusion (3D depth thickness) -->
+    <path
+      d="M 18 35 L 31.6 35 L 41 72.8 L 50.4 35 L 63.6 35 L 47.4 93 L 34.6 93 Z"
+      transform="translate(1.4, 2.8)"
+      fill="url(#vSide)"
+    />
+    <!-- K extrusion (3D depth thickness) -->
+    <path
+      d="M 67.5 35 L 79.8 35 L 79.8 58.6 L 96.4 35 L 110.2 35 L 90.8 61.6 L 111 93 L 96.2 93 L 82.4 69.8 L 79.8 73.2 L 79.8 93 L 67.5 93 Z"
+      transform="translate(1.4, 2.8)"
+      fill="url(#kSide)"
+    />
+
+    <!-- V front metallic face -->
+    <path
+      d="M 18 35 L 31.6 35 L 41 72.8 L 50.4 35 L 63.6 35 L 47.4 93 L 34.6 93 Z"
+      fill="url(#vFace)"
+    />
+    <!-- K front metallic face -->
+    <path
+      d="M 67.5 35 L 79.8 35 L 79.8 58.6 L 96.4 35 L 110.2 35 L 90.8 61.6 L 111 93 L 96.2 93 L 82.4 69.8 L 79.8 73.2 L 79.8 93 L 67.5 93 Z"
+      fill="url(#kFace)"
+    />
+
+    <!-- Crisp top edge highlight glints on letters -->
+    <path d="M 18 35 L 31.6 35" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.1" />
+    <path d="M 50.4 35 L 63.6 35" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.1" />
+    <path d="M 67.5 35 L 79.8 35" stroke="#BDF3FC" stroke-opacity="0.8" stroke-width="1.1" />
+    <path d="M 96.4 35 L 110.2 35" stroke="#BDF3FC" stroke-opacity="0.8" stroke-width="1.1" />
+  </g>
+</svg>
