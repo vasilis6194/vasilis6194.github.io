@@ -1,16 +1,23 @@
 ---
-import { VIDEO_DEMOS } from '../data/portfolio';
+import { getCopy, type Locale } from '../data/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const demos = getCopy(lang).demos;
 ---
 
 <section id="demos" class="surface-dark bg-[var(--color-abyss)] py-18 text-[var(--color-abyss-ink)] md:py-26">
   <div class="container-monograph">
     <h2 class="mb-10 font-[var(--font-display)] text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-abyss-ink)]">
-      Recorded project demos
+      {demos.heading}
     </h2>
 
     <div class="grid gap-8 lg:grid-cols-2">
       {
-        VIDEO_DEMOS.map((demo) => (
+        demos.items.map((demo) => (
           <article class="plate-frame-dark flex flex-col overflow-hidden">
             <div
               class="yt-facade relative aspect-video w-full overflow-hidden bg-[#0A1215]"
@@ -28,7 +35,7 @@ import { VIDEO_DEMOS } from '../data/portfolio';
               <button
                 type="button"
                 class="yt-play-btn absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[rgba(16,27,31,0.34)] p-6 transition-colors hover:bg-[rgba(16,27,31,0.18)]"
-                aria-label={`Play video: ${demo.title}`}
+                aria-label={`${demos.playAriaPrefix} ${demo.title}`}
               >
                 <span class="flex h-15 w-15 items-center justify-center rounded-full bg-[var(--color-teal)] text-[var(--color-plate)] shadow-lg transition-transform duration-200 hover:scale-105">
                   <svg class="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -36,7 +43,7 @@ import { VIDEO_DEMOS } from '../data/portfolio';
                   </svg>
                 </span>
                 <span class="rounded-full bg-[rgba(16,27,31,0.88)] px-4 py-1.5 text-[0.84rem] font-medium text-[var(--color-abyss-ink)]">
-                  Play demo video
+                  {demos.playBtn}
                 </span>
               </button>
             </div>
@@ -62,7 +69,7 @@ import { VIDEO_DEMOS } from '../data/portfolio';
                   rel="noreferrer"
                   class="font-medium text-[var(--color-teal-bright)] underline decoration-[rgba(77,179,197,0.45)] hover:text-[var(--color-abyss-ink)]"
                 >
-                  Open on YouTube
+                  {demos.openYoutube}
                 </a>
                 {demo.repoUrl && (
                   <a
@@ -71,7 +78,7 @@ import { VIDEO_DEMOS } from '../data/portfolio';
                     rel="noreferrer"
                     class="font-medium text-[var(--color-abyss-muted)] underline decoration-[rgba(174,193,199,0.35)] hover:text-[var(--color-abyss-ink)]"
                   >
-                    Source code
+                    {demos.sourceCode}
                   </a>
                 )}
               </div>

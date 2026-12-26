@@ -1,16 +1,23 @@
 ---
-import { ARCHIVE_PROJECTS } from '../data/portfolio';
+import { getCopy, type Locale } from '../data/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const archive = getCopy(lang).archive;
 ---
 
 <section class="pb-18 md:pb-26">
   <div class="container-monograph">
     <h2 class="mb-7 font-[var(--font-display)] text-[clamp(1.6rem,2.6vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--color-ink)]">
-      More analytical work
+      {archive.heading}
     </h2>
 
     <div class="divide-y divide-[rgba(20,29,33,0.16)] border-y hairline">
       {
-        ARCHIVE_PROJECTS.map((item) => (
+        archive.projects.map((item) => (
           <a
             href={item.href}
             target="_blank"

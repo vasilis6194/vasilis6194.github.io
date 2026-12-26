@@ -1,5 +1,13 @@
 ---
-import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
+import { PROFILE } from '../data/portfolio';
+import { getCopy, type Locale } from '../data/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const copy = getCopy(lang);
 ---
 
 <section id="top" class="pt-10 pb-16 md:pt-18 md:pb-24">
@@ -10,14 +18,11 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
         <h1
           class="font-[var(--font-display)] text-[clamp(2.35rem,5.2vw,4.35rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[var(--color-ink)]"
         >
-          Applied ML, cloud data, and AI agents
+          {copy.hero.heading}
         </h1>
 
         <p class="mt-6 max-w-[54ch] text-[1.08rem] leading-[1.64] text-[var(--color-ink-muted)] sm:text-[1.125rem]">
-          I am <strong class="font-semibold text-[var(--color-ink)]">{PROFILE.name}</strong>, a Data Scientist at{' '}
-          <strong class="font-semibold text-[var(--color-ink)]">{PROFILE.company}</strong> and Instructor at{' '}
-          <strong class="font-semibold text-[var(--color-ink)]">{PROFILE.academy}</strong>. I build forecasting models
-          behind production APIs, run Google Cloud analytics pipelines, and ship multi-agent AI tools.
+          {copy.hero.bioBeforeName}<strong class="font-semibold text-[var(--color-ink)]">{copy.profileName}</strong>{copy.hero.bioAfterName}<strong class="font-semibold text-[var(--color-ink)]">{PROFILE.company}</strong>{copy.hero.bioAfterCompany}<strong class="font-semibold text-[var(--color-ink)]">{PROFILE.academy}</strong>{copy.hero.bioAfterAcademy}
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3.5">
@@ -25,7 +30,7 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
             href="#work"
             class="inline-flex items-center gap-2.5 rounded-full bg-[var(--color-teal)] px-6 py-3 text-[0.95rem] font-semibold text-[var(--color-plate)] transition-colors hover:bg-[var(--color-teal-deep)]"
           >
-            <span>Explore selected work</span>
+            <span>{copy.hero.ctaWork}</span>
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 5v14"></path>
               <path d="m19 12-7 7-7-7"></path>
@@ -35,7 +40,7 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
             href="#contact"
             class="inline-flex items-center rounded-full border hairline-strong bg-[var(--color-plate)] px-6 py-3 text-[0.95rem] font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-teal)] hover:text-[var(--color-teal)]"
           >
-            Start a conversation
+            {copy.hero.ctaContact}
           </a>
         </div>
 
@@ -65,7 +70,7 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
         </div>
       </div>
 
-      <!-- Right: Clean 3-Stage Architecture Schematic (URL-persisted tabs, zero pulsing dots) -->
+      <!-- Right: Clean 3-Stage Architecture Schematic with waterfall rail pulse -->
       <div class="lg:col-span-5">
         <div
           id="system-atlas"
@@ -73,9 +78,9 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
           data-active-track="agents"
         >
           <div class="border-b hairline bg-[var(--color-linen)]/65 p-2">
-            <div role="tablist" aria-label="Engineering architecture domains" class="grid grid-cols-3 gap-1">
+            <div role="tablist" aria-label={copy.hero.tablistAria} class="grid grid-cols-3 gap-1">
               {
-                SYSTEM_TRACKS.map((track, idx) => (
+                copy.hero.tracks.map((track, idx) => (
                   <button
                     type="button"
                     role="tab"
@@ -98,7 +103,7 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
           </div>
 
           {
-            SYSTEM_TRACKS.map((track, idx) => (
+            copy.hero.tracks.map((track, idx) => (
               <div
                 id={`panel-${track.id}`}
                 role="tabpanel"
