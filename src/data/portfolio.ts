@@ -9,7 +9,6 @@ export interface SystemTrack {
   label: string;
   summary: string;
   stages: SchematicStage[];
-  outputLabel: string;
   stack: string[];
 }
 
@@ -36,34 +35,31 @@ export const SYSTEM_TRACKS: SystemTrack[] = [
       { role: 'Reason', title: 'Google ADK + Gemini Vision', detail: 'Coordinates sub-agents to match text strictly to each image.' },
       { role: 'Ship', title: 'Cloud Run API & React UI', detail: 'Delivers copy-ready JSON payloads behind a lightweight interface.' },
     ],
-    outputLabel: 'Cloud Run · React UI',
-    stack: ['Google ADK', 'Gemini', 'Playwright', 'Python'],
+    stack: ['Google ADK', 'Gemini', 'Playwright', 'Cloud Run', 'Python'],
   },
   {
     id: 'ml',
     label: 'Predictive ML',
     summary:
-      'Forecasting and classification models tuned with Optuna and XGBoost, shipped as containerized FastAPI services instead of static notebooks.',
+      'Forecasting and classification models tuned with Optuna and XGBoost, shipped as containerized FastAPI services.',
     stages: [
       { role: 'Features', title: 'Customer & Pricing Signals', detail: 'Handles class imbalance, outliers, and RFM behavioral aggregations.' },
       { role: 'Model', title: 'XGBoost + Optuna Tuning', detail: 'Trains calibrated risk and rate forecasts with cross-validation.' },
       { role: 'Serve', title: 'FastAPI, Docker & Nginx', detail: 'Exposes real-time prediction endpoints with SSL on AWS EC2.' },
     ],
-    outputLabel: 'FastAPI · Docker · AWS EC2',
-    stack: ['XGBoost', 'Scikit-learn', 'Optuna', 'FastAPI'],
+    stack: ['XGBoost', 'Scikit-learn', 'Optuna', 'FastAPI', 'Docker'],
   },
   {
     id: 'data',
     label: 'Marketing Data',
     summary:
-      'Automated Google Cloud pipelines that unify ad and analytics telemetry into clean warehouse tables and client BI dashboards.',
+      'Automated Google Cloud pipelines that unify ad and analytics telemetry into tested warehouse tables and client dashboards.',
     stages: [
       { role: 'Ingest', title: 'GA4, Google Ads, Meta & TikTok', detail: 'Pulls daily spend, conversion, and web telemetry automatically.' },
       { role: 'Transform', title: 'BigQuery, SQL & dbt', detail: 'Standardizes attribution and campaign grain into tested models.' },
       { role: 'Report', title: 'Looker Studio & Power BI', detail: 'Surfaces ROAS, CPA, and revenue pacing for client teams.' },
     ],
-    outputLabel: 'Google Cloud · BigQuery',
-    stack: ['BigQuery', 'SQL', 'dbt', 'Looker Studio'],
+    stack: ['BigQuery', 'SQL', 'dbt', 'Prefect', 'Looker Studio'],
   },
 ];
 
@@ -117,7 +113,7 @@ export interface ArchiveProject {
   year: string;
   domain: string;
   summary: string;
-  stack: string;
+  stack: string[];
   href: string;
   ctaLabel: string;
 }
@@ -129,7 +125,7 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     domain: 'Sports Analytics',
     summary:
       'Scraped squad stats from the official PAOK FC site with BeautifulSoup and built a DAX-driven Power BI dashboard comparing goals, assists, and defensive actions.',
-    stack: 'Python · BeautifulSoup · Power BI · DAX',
+    stack: ['Python', 'BeautifulSoup', 'Power BI', 'DAX'],
     href: 'https://github.com/vasilis6194/football-scrape-project',
     ctaLabel: 'GitHub',
   },
@@ -139,7 +135,7 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     domain: 'Exploratory Analytics',
     summary:
       'Mapped catalog growth and country-level release trends using API enrichment and interactive Folium maps.',
-    stack: 'Python · Pandas · Folium · APIs',
+    stack: ['Python', 'Pandas', 'Folium', 'APIs'],
     href: 'https://github.com/vasilis6194/Netflix-project',
     ctaLabel: 'GitHub',
   },
@@ -149,7 +145,7 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     domain: 'Risk & EDA',
     summary:
       'Analyzed multi-state US accident records to isolate seasonal spikes and high-risk corridors.',
-    stack: 'Python · Pandas · EDA',
+    stack: ['Python', 'Pandas', 'EDA'],
     href: 'https://github.com/vasilis6194/US-Accidents-Project',
     ctaLabel: 'GitHub',
   },
@@ -159,7 +155,7 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     domain: 'Computer Vision',
     summary:
       'Early deep-learning prototype testing exercise pose feedback from video.',
-    stack: 'Python · Deep Learning',
+    stack: ['Python', 'Deep Learning'],
     href: 'https://www.linkedin.com/posts/vasiliskatsikas_machinelearning-ai-deeplearning-activity-7303076906021666816-Z4Zk',
     ctaLabel: 'LinkedIn Teaser',
   },
@@ -168,6 +164,7 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
 export interface VideoDemo {
   id: string;
   title: string;
+  date: string;
   context: string;
   description: string;
   poster: string;
@@ -179,7 +176,8 @@ export const VIDEO_DEMOS: VideoDemo[] = [
   {
     id: 'sSgoRS7HOwE',
     title: 'Social Agent: Live Booking.com Run',
-    context: 'Nov 2025 · Google 5-Day AI Agents Intensive',
+    date: 'Nov 2025',
+    context: 'Google 5-Day AI Agents Intensive',
     description:
       'Walkthrough of the multi-agent pipeline turning a Booking.com URL into 23 image-matched captions and hashtags via Google ADK, Gemini Vision, Cloud Run, and React.',
     poster: '/images/demos/social-agent-frame.webp',
@@ -189,7 +187,8 @@ export const VIDEO_DEMOS: VideoDemo[] = [
   {
     id: 'N1QSKewtI2c',
     title: 'AI-Powered Competitor Insights Dashboard',
-    context: '2025 · rapidbounce × Big Blue Data Academy',
+    date: 'May 2025',
+    context: 'rapidbounce × Big Blue Data Academy',
     description:
       'Live presentation of our Streamlit prototype pairing competitor ADR trend benchmarking with an AI Q&A layer for hotel pricing decisions.',
     poster: '/images/demos/competitor-dashboard-frame.webp',

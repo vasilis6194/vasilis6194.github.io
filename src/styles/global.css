@@ -129,7 +129,7 @@
   border-radius: 14px;
 }
 
-/* Subtle editorial schematic rail pulse */
+/* Subtle editorial waterfall rail pulse */
 @keyframes railPulse {
   0% {
     transform: translateY(-100%);

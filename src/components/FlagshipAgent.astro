@@ -1,7 +1,8 @@
 ---
+const stack = ['Python', 'Google ADK', 'Gemini', 'Playwright', 'Cloud Run', 'React'];
 ---
 
-<!-- Featured Project 1: Open Full-Width Editorial Spread directly on Linen (no outer card shell) -->
+<!-- Featured Project 1: Open Full-Width Editorial Spread directly on Linen -->
 <section id="work" class="border-y hairline bg-[var(--color-linen)] py-16 md:py-24">
   <div class="container-monograph">
     <h2 class="mb-10 font-[var(--font-display)] text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
@@ -25,9 +26,11 @@
 
       <!-- Concise Narrative + Personal Build Note -->
       <div class="lg:col-span-5">
-        <p class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">
-          Nov 2025 · Google 5-Day AI Agents Intensive
-        </p>
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[0.88rem] font-medium text-[var(--color-teal)]">
+          <time datetime="2025-11">Nov 2025</time>
+          <span class="text-[var(--color-ink-soft)]">Google 5-Day AI Agents Intensive</span>
+        </div>
+
         <h3 class="mt-2 font-[var(--font-display)] text-[clamp(1.65rem,2.5vw,2.25rem)] font-medium leading-[1.14] tracking-[-0.02em] text-[var(--color-ink)]">
           Hospitality Social Media AI Agent
         </h3>
@@ -40,15 +43,15 @@
 
         <div class="mt-5 border-t hairline pt-4">
           <p class="text-[0.94rem] leading-[1.58] text-[var(--color-ink)]">
-            <span class="font-[var(--font-mono)] text-[0.8125rem] font-medium text-[var(--color-rust)]">Build note:</span>
+            <strong class="font-semibold text-[var(--color-rust)]">Build note:</strong>
             Prompting Gemini was the easy half. Most of the real engineering went into keeping Playwright scraping steady
-            across messy listing pages and preventing captions from hallucinating amenities not in the photo.
+            across messy listing pages and preventing captions from hallucinating amenities missing from the photo.
           </p>
         </div>
 
-        <p class="mt-5 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-          Python · Google ADK · Gemini · Playwright · Cloud Run · React
-        </p>
+        <ul class="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
+          {stack.map((tech) => <li>{tech}</li>)}
+        </ul>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a

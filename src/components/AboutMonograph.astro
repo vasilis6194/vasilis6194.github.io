@@ -5,7 +5,7 @@ import { PROFILE, TOOLKIT_GROUPS } from '../data/portfolio';
 <section id="about" class="py-18 md:py-26">
   <div class="container-monograph">
     <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-      <!-- Left Portrait Column (generous top studio headroom at every width) -->
+      <!-- Left Portrait Column -->
       <div class="mx-auto w-full max-w-[360px] lg:col-span-4 lg:max-w-none">
         <figure class="plate-frame overflow-hidden">
           <img
@@ -16,20 +16,14 @@ import { PROFILE, TOOLKIT_GROUPS } from '../data/portfolio';
             loading="lazy"
             class="block aspect-square w-full object-cover object-center"
           />
-          <figcaption class="border-t hairline px-5 py-3.5">
-            <p class="fact-line font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink)]">
-              {PROFILE.name} · {PROFILE.location}
-            </p>
+          <figcaption class="flex items-baseline justify-between gap-2 border-t hairline px-5 py-3.5 text-[0.88rem]">
+            <span class="font-semibold text-[var(--color-ink)]">{PROFILE.name}</span>
+            <span class="text-[var(--color-ink-soft)]">{PROFILE.location}</span>
           </figcaption>
         </figure>
-
-        <p class="mt-4 text-[0.9rem] leading-[1.58] text-[var(--color-ink-soft)]">
-          Based in Athens. Between client data pipelines and teaching cohorts at Big Blue Data Academy, I am wrapping up
-          my M.Sc. in Data Science &amp; Machine Learning.
-        </p>
       </div>
 
-      <!-- Right Biography, Credentials & Trimmed Toolkit -->
+      <!-- Right Biography, Credentials & Daily Toolkit -->
       <div class="lg:col-span-8">
         <h2 class="font-[var(--font-display)] text-[clamp(1.9rem,3.2vw,2.65rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
           About me
@@ -37,14 +31,13 @@ import { PROFILE, TOOLKIT_GROUPS } from '../data/portfolio';
 
         <div class="mt-5 max-w-[62ch] space-y-4 text-[1.02rem] leading-[1.68] text-[var(--color-ink-muted)]">
           <p>
-            I work as a <strong class="font-semibold text-[var(--color-ink)]">Data Scientist at Amplifyd</strong> in
-            Athens. Most weeks I build forecasting models, keep automated Google Cloud pipelines running across GA4,
-            Google Ads, Meta, and TikTok, and help client teams see what their marketing spend is actually driving.
+            Most weeks at <strong class="font-semibold text-[var(--color-ink)]">{PROFILE.company}</strong> I maintain
+            automated Google Cloud pipelines across GA4, Google Ads, Meta, and TikTok, build forecasting models, and
+            help client teams see what their marketing spend is actually driving.
           </p>
           <p>
-            I also teach as a{' '}
-            <strong class="font-semibold text-[var(--color-ink)]">Data Science Instructor at Big Blue Data Academy</strong>,
-            working directly with students on Python, SQL, and applied machine learning, while completing an{' '}
+            Outside client work, I teach Python, SQL, and applied machine learning to cohorts at{' '}
+            <strong class="font-semibold text-[var(--color-ink)]">{PROFILE.academy}</strong> while finishing my{' '}
             <strong class="font-semibold text-[var(--color-ink)]">M.Sc. in Data Science &amp; Machine Learning</strong>{' '}
             at the Hellenic Open University.
           </p>
@@ -53,23 +46,23 @@ import { PROFILE, TOOLKIT_GROUPS } from '../data/portfolio';
         <!-- Role & Education Ledger -->
         <dl class="mt-8 grid gap-5 border-y hairline py-6 sm:grid-cols-3">
           <div>
-            <dt class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">Industry</dt>
+            <dt class="text-[0.84rem] font-semibold text-[var(--color-teal)]">Industry</dt>
             <dd class="mt-1 font-semibold text-[var(--color-ink)]">Data Scientist, Amplifyd</dd>
             <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">Marketing analytics &amp; AI pipelines</dd>
           </div>
           <div>
-            <dt class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">Teaching</dt>
+            <dt class="text-[0.84rem] font-semibold text-[var(--color-teal)]">Teaching</dt>
             <dd class="mt-1 font-semibold text-[var(--color-ink)]">Data Science Instructor</dd>
             <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">Big Blue Data Academy</dd>
           </div>
           <div>
-            <dt class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">Graduate Studies</dt>
+            <dt class="text-[0.84rem] font-semibold text-[var(--color-teal)]">Graduate Studies</dt>
             <dd class="mt-1 font-semibold text-[var(--color-ink)]">M.Sc. Data Science &amp; ML</dd>
             <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">Hellenic Open University</dd>
           </div>
         </dl>
 
-        <!-- Trimmed Daily Toolkit -->
+        <!-- Daily Toolkit -->
         <div class="mt-9">
           <h3 class="font-[var(--font-display)] text-[1.35rem] font-medium text-[var(--color-ink)]">
             Tools I work in daily
@@ -78,7 +71,7 @@ import { PROFILE, TOOLKIT_GROUPS } from '../data/portfolio';
             {
               TOOLKIT_GROUPS.map((group) => (
                 <div>
-                  <h4 class="border-b hairline pb-2 font-[var(--font-mono)] text-[0.82rem] font-semibold text-[var(--color-ink)]">
+                  <h4 class="border-b hairline pb-2 text-[0.88rem] font-semibold text-[var(--color-ink)]">
                     {group.category}
                   </h4>
                   <ul class="mt-3 space-y-2 text-[0.94rem] leading-[1.5] text-[var(--color-ink-muted)]">

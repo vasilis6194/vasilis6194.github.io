@@ -1,15 +1,18 @@
 ---
+const stack = ['Optuna', 'FastAPI', 'Docker', 'Nginx', 'AWS EC2'];
 ---
 
-<!-- Featured Project 2: Open Borderless Paper Split (Narrative on Paper + Interactive Specimen Frame on Right) -->
+<!-- Featured Project 2: Open Borderless Paper Split -->
 <section class="py-16 md:py-24">
   <div class="container-monograph">
     <article class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <!-- Left: Unboxed Editorial Narrative -->
       <div class="lg:col-span-6">
-        <p class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">
-          Feb 2025 · End-to-End AWS Deployment
-        </p>
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[0.88rem] font-medium text-[var(--color-teal)]">
+          <time datetime="2025-02">Feb 2025</time>
+          <span class="text-[var(--color-ink-soft)]">End-to-End AWS Deployment</span>
+        </div>
+
         <h3 class="mt-2 font-[var(--font-display)] text-[clamp(1.6rem,2.4vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--color-ink)]">
           Hospitality Cancellations &amp; ADR Forecasting
         </h3>
@@ -21,16 +24,16 @@
 
         <div class="mt-5 max-w-[54ch] border-t hairline pt-4">
           <p class="text-[0.94rem] leading-[1.58] text-[var(--color-ink)]">
-            <span class="font-[var(--font-mono)] text-[0.8125rem] font-medium text-[var(--color-rust)]">Why I built it:</span>
-            I wanted to ship a model all the way to HTTPS on EC2 instead of stopping at a notebook. Debugging Nginx
-            reverse-proxy configs and reigning in Optuna overfitting taught me more than the baseline training run.
+            <strong class="font-semibold text-[var(--color-rust)]">Why I built it:</strong>
+            Shipped all the way to HTTPS on EC2 to practice full production ML deployment. Debugging Nginx reverse-proxy
+            headers and curbing Optuna overfitting took more work than training the baseline model.
           </p>
         </div>
 
         <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t hairline pt-5">
-          <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-            Optuna · FastAPI · Docker · Nginx · AWS EC2
-          </span>
+          <ul class="flex flex-wrap gap-x-4 gap-y-1 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
+            {stack.map((tech) => <li>{tech}</li>)}
+          </ul>
           <a
             href="https://github.com/vasilis6194/hotel-booking-prediction"
             target="_blank"
@@ -53,7 +56,7 @@
             <span class="text-[0.95rem] font-semibold text-[var(--color-ink)]">
               Booking Risk &amp; ADR Explorer
             </span>
-            <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-rust)]">
+            <span class="text-[0.84rem] font-semibold text-[var(--color-rust)]">
               Illustrative
             </span>
           </div>
@@ -62,7 +65,7 @@
             <div>
               <div class="mb-2 flex items-center justify-between text-[0.92rem]">
                 <label for="sim-lead-time" class="text-[var(--color-ink-muted)]">Booking lead time</label>
-                <span id="sim-lead-readout" class="font-[var(--font-mono)] font-semibold text-[var(--color-ink)] tabular-nums">
+                <span id="sim-lead-readout" class="font-semibold text-[var(--color-ink)] tabular-nums">
                   65 days
                 </span>
               </div>
@@ -104,13 +107,13 @@
             <div class="grid grid-cols-2 gap-4 border-t hairline pt-4">
               <div>
                 <span class="block text-[0.84rem] text-[var(--color-ink-soft)]">Cancellation risk</span>
-                <span id="sim-cancel-val" class="mt-0.5 block font-[var(--font-mono)] text-[1.55rem] font-semibold text-[var(--color-teal)] tabular-nums">
+                <span id="sim-cancel-val" class="mt-0.5 block text-[1.6rem] font-semibold text-[var(--color-teal)] tabular-nums">
                   32%
                 </span>
               </div>
               <div class="border-l hairline pl-4">
                 <span class="block text-[0.84rem] text-[var(--color-ink-soft)]">Illustrative ADR</span>
-                <span id="sim-adr-val" class="mt-0.5 block font-[var(--font-mono)] text-[1.55rem] font-semibold text-[var(--color-ink)] tabular-nums">
+                <span id="sim-adr-val" class="mt-0.5 block text-[1.6rem] font-semibold text-[var(--color-ink)] tabular-nums">
                   €160
                 </span>
               </div>
