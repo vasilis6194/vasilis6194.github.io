@@ -1,4 +1,12 @@
 ---
+import { getCopy, type Locale } from '../data/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const h = getCopy(lang).work.hospitality;
 const stack = ['Optuna', 'FastAPI', 'Docker', 'Nginx', 'AWS EC2'];
 ---
 
@@ -9,24 +17,22 @@ const stack = ['Optuna', 'FastAPI', 'Docker', 'Nginx', 'AWS EC2'];
       <!-- Left: Unboxed Editorial Narrative -->
       <div class="lg:col-span-6">
         <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[0.88rem] font-medium text-[var(--color-teal)]">
-          <time datetime="2025-02">Feb 2025</time>
-          <span class="text-[var(--color-ink-soft)]">End-to-End AWS Deployment</span>
+          <time datetime="2025-02">{h.date}</time>
+          <span class="text-[var(--color-ink-soft)]">{h.event}</span>
         </div>
 
         <h3 class="mt-2 font-[var(--font-display)] text-[clamp(1.6rem,2.4vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--color-ink)]">
-          Hospitality Cancellations &amp; ADR Forecasting
+          {h.title}
         </h3>
 
         <p class="mt-4 max-w-[54ch] text-[1rem] leading-[1.64] text-[var(--color-ink-muted)]">
-          Machine learning pipeline predicting hotel booking cancellations and Average Daily Rate (ADR), tuned with
-          Optuna and shipped behind FastAPI, React, Docker, Nginx, and Let&rsquo;s Encrypt SSL on AWS EC2.
+          {h.description}
         </p>
 
         <div class="mt-5 max-w-[54ch] border-t hairline pt-4">
           <p class="text-[0.94rem] leading-[1.58] text-[var(--color-ink)]">
-            <strong class="font-semibold text-[var(--color-rust)]">Why I built it:</strong>
-            Shipped all the way to HTTPS on EC2 to practice full production ML deployment. Debugging Nginx reverse-proxy
-            headers and curbing Optuna overfitting took more work than training the baseline model.
+            <strong class="font-semibold text-[var(--color-rust)]">{h.noteLabel}</strong>{' '}
+            {h.noteBody}
           </p>
         </div>
 
@@ -40,7 +46,7 @@ const stack = ['Optuna', 'FastAPI', 'Docker', 'Nginx', 'AWS EC2'];
             rel="noreferrer"
             class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[0.94rem] font-semibold text-[var(--color-teal)] underline decoration-[rgba(23,98,112,0.38)] transition-colors hover:text-[var(--color-teal-deep)]"
           >
-            <span>View on GitHub</span>
+            <span>{h.ctaRepo}</span>
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7"></path>
               <path d="M7 7h10v10"></path>
@@ -51,22 +57,27 @@ const stack = ['Optuna', 'FastAPI', 'Docker', 'Nginx', 'AWS EC2'];
 
       <!-- Right: Interactive Booking Risk & ADR Specimen -->
       <div class="lg:col-span-6">
-        <div class="plate-frame p-6 sm:p-7">
+        <div
+          id="hospitality-sim"
+          class="plate-frame p-6 sm:p-7"
+          data-day-singular={h.daySingular}
+          data-day-plural={h.dayPlural}
+        >
           <div class="flex items-center justify-between gap-2 border-b hairline pb-3.5">
             <span class="text-[0.95rem] font-semibold text-[var(--color-ink)]">
-              Booking Risk &amp; ADR Explorer
+              {h.explorerTitle}
             </span>
             <span class="text-[0.84rem] font-semibold text-[var(--color-rust)]">
-              Illustrative
+              {h.illustrativeLabel}
             </span>
           </div>
 
           <div class="mt-5 space-y-5">
             <div>
               <div class="mb-2 flex items-center justify-between text-[0.92rem]">
-                <label for="sim-lead-time" class="text-[var(--color-ink-muted)]">Booking lead time</label>
+                <label for="sim-lead-time" class="text-[var(--color-ink-muted)]">{h.leadTimeLabel}</label>
                 <span id="sim-lead-readout" class="font-semibold text-[var(--color-ink)] tabular-nums">
-                  65 days
+                  65 {h.dayPlural}
                 </span>
               </div>
               <input
@@ -79,40 +90,40 @@ const stack = ['Optuna', 'FastAPI', 'Docker', 'Nginx', 'AWS EC2'];
               />
             </div>
 
-            <div class="grid grid-cols-2 gap-3.5">
+            <div class="grid grid-cols-2 items-end gap-3.5">
               <div>
-                <label for="sim-season" class="mb-1.5 block text-[0.88rem] text-[var(--color-ink-muted)]">Season</label>
+                <label for="sim-season" class="mb-1.5 block text-[0.88rem] text-[var(--color-ink-muted)]">{h.seasonLabel}</label>
                 <select
                   id="sim-season"
                   class="w-full rounded-lg border hairline-strong bg-[var(--color-paper)] px-3 py-2 text-[0.9rem] text-[var(--color-ink)]"
                 >
-                  <option value="peak">Peak Summer</option>
-                  <option value="shoulder" selected>Shoulder</option>
-                  <option value="low">Off-Peak</option>
+                  <option value="peak">{h.seasons.peak}</option>
+                  <option value="shoulder" selected>{h.seasons.shoulder}</option>
+                  <option value="low">{h.seasons.low}</option>
                 </select>
               </div>
               <div>
-                <label for="sim-deposit" class="mb-1.5 block text-[0.88rem] text-[var(--color-ink-muted)]">Deposit policy</label>
+                <label for="sim-deposit" class="mb-1.5 block text-[0.88rem] text-[var(--color-ink-muted)]">{h.depositLabel}</label>
                 <select
                   id="sim-deposit"
                   class="w-full rounded-lg border hairline-strong bg-[var(--color-paper)] px-3 py-2 text-[0.9rem] text-[var(--color-ink)]"
                 >
-                  <option value="none" selected>No deposit</option>
-                  <option value="refundable">Refundable</option>
-                  <option value="nonref">Non-refundable</option>
+                  <option value="none" selected>{h.deposits.none}</option>
+                  <option value="refundable">{h.deposits.refundable}</option>
+                  <option value="nonref">{h.deposits.nonref}</option>
                 </select>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-4 border-t hairline pt-4">
               <div>
-                <span class="block text-[0.84rem] text-[var(--color-ink-soft)]">Cancellation risk</span>
+                <span class="block text-[0.84rem] text-[var(--color-ink-soft)]">{h.cancelRiskLabel}</span>
                 <span id="sim-cancel-val" class="mt-0.5 block text-[1.6rem] font-semibold text-[var(--color-teal)] tabular-nums">
                   32%
                 </span>
               </div>
               <div class="border-l hairline pl-4">
-                <span class="block text-[0.84rem] text-[var(--color-ink-soft)]">Illustrative ADR</span>
+                <span class="block text-[0.84rem] text-[var(--color-ink-soft)]">{h.adrLabel}</span>
                 <span id="sim-adr-val" class="mt-0.5 block text-[1.6rem] font-semibold text-[var(--color-ink)] tabular-nums">
                   €160
                 </span>
@@ -120,7 +131,7 @@ const stack = ['Optuna', 'FastAPI', 'Docker', 'Nginx', 'AWS EC2'];
             </div>
 
             <p class="text-[0.84rem] leading-[1.48] text-[var(--color-ink-soft)]">
-              Demonstrates directional sensitivity modeled by the FastAPI service; not connected to live AWS inference.
+              {h.disclaimer}
             </p>
           </div>
         </div>
@@ -130,6 +141,7 @@ const stack = ['Optuna', 'FastAPI', 'Docker', 'Nginx', 'AWS EC2'];
 </section>
 
 <script>
+  const simBox = document.getElementById('hospitality-sim');
   const leadInput = document.getElementById('sim-lead-time') as HTMLInputElement | null;
   const seasonSelect = document.getElementById('sim-season') as HTMLSelectElement | null;
   const depositSelect = document.getElementById('sim-deposit') as HTMLSelectElement | null;
@@ -137,13 +149,16 @@ const stack = ['Optuna', 'FastAPI', 'Docker', 'Nginx', 'AWS EC2'];
   const cancelVal = document.getElementById('sim-cancel-val');
   const adrVal = document.getElementById('sim-adr-val');
 
+  const daySingular = simBox?.dataset.daySingular || 'day';
+  const dayPlural = simBox?.dataset.dayPlural || 'days';
+
   function updateHospitalitySim() {
     if (!leadInput || !seasonSelect || !depositSelect) return;
     const lead = Number(leadInput.value);
     const season = seasonSelect.value;
     const deposit = depositSelect.value;
 
-    if (leadReadout) leadReadout.textContent = `${lead} ${lead === 1 ? 'day' : 'days'}`;
+    if (leadReadout) leadReadout.textContent = `${lead} ${lead === 1 ? daySingular : dayPlural}`;
 
     let risk = 18 + Math.min(48, Math.round(lead * 0.22));
     if (season === 'peak') risk += 6;

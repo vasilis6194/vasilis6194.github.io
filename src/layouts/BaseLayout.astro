@@ -1,22 +1,26 @@
 ---
 import '@fontsource-variable/literata';
 import '@fontsource-variable/public-sans';
+import '@fontsource-variable/manrope';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import { getCopy, type Locale } from '../data/i18n';
 
 interface Props {
+  lang?: Locale;
   title?: string;
   description?: string;
 }
 
-const {
-  title = 'Vasilis Katsikas - Data Scientist & Instructor',
-  description = 'Portfolio of Vasilis Katsikas, Data Scientist at Amplifyd and Data Science Instructor at Big Blue Data Academy in Athens. Predictive machine learning, automated cloud data pipelines, and multi-agent AI systems.',
-} = Astro.props;
+const { lang = 'en' } = Astro.props;
+const copy = getCopy(lang);
+const title = Astro.props.title ?? copy.meta.title;
+const description = Astro.props.description ?? copy.meta.description;
+const canonicalUrl = lang === 'el' ? 'https://vkatsikas.com/el/' : 'https://vkatsikas.com/';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,24 +30,29 @@ const {
     <link rel="icon" type="image/svg+xml" href="/images/brand/vk-mark.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="/images/brand/vk-favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/images/brand/vk-apple-touch.png" />
-    <link rel="canonical" href="https://vkatsikas.com/" />
 
-    <meta property="og:site_name" content="Vasilis Katsikas" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href="https://vkatsikas.com/" />
+    <link rel="alternate" hreflang="el" href="https://vkatsikas.com/el/" />
+    <link rel="alternate" hreflang="x-default" href="https://vkatsikas.com/" />
+
+    <meta property="og:site_name" content={copy.profileName} />
+    <meta property="og:locale" content={lang === 'el' ? 'el_GR' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://vkatsikas.com/images/brand/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Vasilis Katsikas, Data Scientist at Amplifyd and Data Science Instructor at Big Blue Data Academy" />
-    <meta property="og:url" content="https://vkatsikas.com/" />
+    <meta property="og:image:alt" content={copy.meta.ogAlt} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://vkatsikas.com/images/brand/og-image.png" />
-    <meta name="twitter:image:alt" content="Vasilis Katsikas, Data Scientist at Amplifyd and Data Science Instructor at Big Blue Data Academy" />
+    <meta name="twitter:image:alt" content={copy.meta.ogAlt} />
     <meta name="theme-color" content="#F5F3EE" />
   </head>
   <body>
@@ -51,7 +60,7 @@ const {
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--color-plate)]"
     >
-      Skip to main content
+      {copy.skipToContent}
     </a>
     <slot />
   </body>

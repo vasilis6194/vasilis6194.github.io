@@ -1,4 +1,13 @@
 ---
+import { getCopy, type Locale } from '../data/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const copy = getCopy(lang);
+const f = copy.work.flagship;
 const stack = ['Python', 'Google ADK', 'Gemini', 'Playwright', 'Cloud Run', 'React'];
 ---
 
@@ -6,7 +15,7 @@ const stack = ['Python', 'Google ADK', 'Gemini', 'Playwright', 'Cloud Run', 'Rea
 <section id="work" class="border-y hairline bg-[var(--color-linen)] py-16 md:py-24">
   <div class="container-monograph">
     <h2 class="mb-10 font-[var(--font-display)] text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
-      Selected work
+      {copy.work.heading}
     </h2>
 
     <article class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
@@ -15,7 +24,7 @@ const stack = ['Python', 'Google ADK', 'Gemini', 'Playwright', 'Cloud Run', 'Rea
         <div class="overflow-hidden rounded-[12px] border hairline bg-[var(--color-plate)] shadow-[0_12px_32px_rgba(20,29,33,0.08)]">
           <img
             src="/images/projects/social-media-agent-focus.webp"
-            alt="Hospitality Social Agent web interface showing the Booking.com URL form and generated image-matched social posts"
+            alt={f.imgAlt}
             width="932"
             height="739"
             loading="eager"
@@ -27,25 +36,22 @@ const stack = ['Python', 'Google ADK', 'Gemini', 'Playwright', 'Cloud Run', 'Rea
       <!-- Concise Narrative + Personal Build Note -->
       <div class="lg:col-span-5">
         <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[0.88rem] font-medium text-[var(--color-teal)]">
-          <time datetime="2025-11">Nov 2025</time>
-          <span class="text-[var(--color-ink-soft)]">Google 5-Day AI Agents Intensive</span>
+          <time datetime="2025-11">{f.date}</time>
+          <span class="text-[var(--color-ink-soft)]">{f.event}</span>
         </div>
 
         <h3 class="mt-2 font-[var(--font-display)] text-[clamp(1.65rem,2.5vw,2.25rem)] font-medium leading-[1.14] tracking-[-0.02em] text-[var(--color-ink)]">
-          Hospitality Social Media AI Agent
+          {f.title}
         </h3>
 
         <p class="mt-4 text-[1rem] leading-[1.64] text-[var(--color-ink-muted)]">
-          Multi-agent pipeline built with Google ADK and Gemini Vision. Give it a Booking.com listing URL and optional
-          hotel site; it scrapes structured details and photos, inspects each photo with Vision, and serves ready-to-copy
-          social captions from Cloud Run to a React UI.
+          {f.description}
         </p>
 
         <div class="mt-5 border-t hairline pt-4">
           <p class="text-[0.94rem] leading-[1.58] text-[var(--color-ink)]">
-            <strong class="font-semibold text-[var(--color-rust)]">Build note:</strong>
-            Prompting Gemini was the easy half. Most of the real engineering went into keeping Playwright scraping steady
-            across messy listing pages and preventing captions from hallucinating amenities missing from the photo.
+            <strong class="font-semibold text-[var(--color-rust)]">{f.noteLabel}</strong>{' '}
+            {f.noteBody}
           </p>
         </div>
 
@@ -60,7 +66,7 @@ const stack = ['Python', 'Google ADK', 'Gemini', 'Playwright', 'Cloud Run', 'Rea
             rel="noreferrer"
             class="inline-flex items-center gap-2 rounded-full bg-[var(--color-ink)] px-5 py-2.5 text-[0.9rem] font-medium text-[var(--color-plate)] transition-colors hover:bg-[var(--color-teal)]"
           >
-            <span>Inspect repository</span>
+            <span>{f.ctaRepo}</span>
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7"></path>
               <path d="M7 7h10v10"></path>
@@ -70,7 +76,7 @@ const stack = ['Python', 'Google ADK', 'Gemini', 'Playwright', 'Cloud Run', 'Rea
             href="#demos"
             class="inline-flex items-center rounded-full border hairline-strong bg-[var(--color-plate)] px-5 py-2.5 text-[0.9rem] font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-teal)] hover:text-[var(--color-teal)]"
           >
-            Watch walkthrough
+            {f.ctaDemo}
           </a>
         </div>
       </div>
