@@ -2,93 +2,86 @@
 import { PROFILE, TOOLKIT_GROUPS } from '../data/portfolio';
 ---
 
-<section id="about" class="py-20 md:py-28">
+<section id="about" class="py-18 md:py-26">
   <div class="container-monograph">
-    <div class="grid items-start gap-12 lg:grid-cols-12">
-      <!-- Left Portrait & Credentials Column -->
-      <div class="lg:col-span-4">
+    <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left Portrait Column (generous top studio headroom at every width) -->
+      <div class="mx-auto w-full max-w-[360px] lg:col-span-4 lg:max-w-none">
         <figure class="plate-frame overflow-hidden">
           <img
             src="/images/brand/profile-photo.webp"
             alt="Portrait of Vasilis Katsikas"
-            width="600"
-            height="600"
+            width="900"
+            height="900"
             loading="lazy"
-            class="block aspect-square w-full object-cover object-top"
+            class="block aspect-square w-full object-cover object-center"
           />
-          <figcaption class="border-t hairline px-5 py-4">
+          <figcaption class="border-t hairline px-5 py-3.5">
             <p class="fact-line font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink)]">
-              {PROFILE.name} · Data Scientist &amp; Instructor
+              {PROFILE.name} · {PROFILE.location}
             </p>
           </figcaption>
         </figure>
 
-        <blockquote class="mt-6 rounded-[12px] border hairline bg-[var(--color-linen)]/65 p-5">
-          <p class="font-[var(--font-display)] text-[1.02rem] leading-[1.55] text-[var(--color-ink)]">
-            &ldquo;{PROFILE.motto}&rdquo;
-          </p>
-          <footer class="mt-2 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-            {PROFILE.mottoAuthor}
-          </footer>
-        </blockquote>
+        <p class="mt-4 text-[0.9rem] leading-[1.58] text-[var(--color-ink-soft)]">
+          Based in Athens. Between client data pipelines and teaching cohorts at Big Blue Data Academy, I am wrapping up
+          my M.Sc. in Data Science &amp; Machine Learning.
+        </p>
       </div>
 
-      <!-- Right Biography, Education & Structured Toolkit -->
+      <!-- Right Biography, Credentials & Trimmed Toolkit -->
       <div class="lg:col-span-8">
         <h2 class="font-[var(--font-display)] text-[clamp(1.9rem,3.2vw,2.65rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
-          Background and craft
+          About me
         </h2>
 
-        <div class="mt-6 max-w-[64ch] space-y-4 text-[1.03rem] leading-[1.68] text-[var(--color-ink-muted)]">
+        <div class="mt-5 max-w-[62ch] space-y-4 text-[1.02rem] leading-[1.68] text-[var(--color-ink-muted)]">
           <p>
             I work as a <strong class="font-semibold text-[var(--color-ink)]">Data Scientist at Amplifyd</strong> in
-            Athens. My day-to-day work focuses on building predictive models, automating cloud data pipelines across
-            GA4, Google Ads, Meta, and TikTok, and turning complex marketing and campaign data into clear, actionable
-            decisions for brands and business teams.
+            Athens. Most weeks I build forecasting models, keep automated Google Cloud pipelines running across GA4,
+            Google Ads, Meta, and TikTok, and help client teams see what their marketing spend is actually driving.
           </p>
           <p>
-            I also serve as a{' '}
+            I also teach as a{' '}
             <strong class="font-semibold text-[var(--color-ink)]">Data Science Instructor at Big Blue Data Academy</strong>,
-            teaching practical Python, analytics, and machine learning while completing an{' '}
-            <strong class="font-semibold text-[var(--color-ink)]">
-              M.Sc. in Data Science &amp; Machine Learning
-            </strong>{' '}
+            working directly with students on Python, SQL, and applied machine learning, while completing an{' '}
+            <strong class="font-semibold text-[var(--color-ink)]">M.Sc. in Data Science &amp; Machine Learning</strong>{' '}
             at the Hellenic Open University.
           </p>
         </div>
 
-        <!-- Education & Role Ledger -->
-        <dl class="mt-9 grid gap-4 border-y hairline py-6 sm:grid-cols-3">
+        <!-- Role & Education Ledger -->
+        <dl class="mt-8 grid gap-5 border-y hairline py-6 sm:grid-cols-3">
           <div>
-            <dt class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">Industry Role</dt>
-            <dd class="mt-1 font-medium text-[var(--color-ink)]">Data Scientist, Amplifyd</dd>
-            <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">Marketing analytics &amp; AI systems</dd>
+            <dt class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">Industry</dt>
+            <dd class="mt-1 font-semibold text-[var(--color-ink)]">Data Scientist, Amplifyd</dd>
+            <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">Marketing analytics &amp; AI pipelines</dd>
           </div>
           <div>
             <dt class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">Teaching</dt>
-            <dd class="mt-1 font-medium text-[var(--color-ink)]">Data Science Instructor</dd>
+            <dd class="mt-1 font-semibold text-[var(--color-ink)]">Data Science Instructor</dd>
             <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">Big Blue Data Academy</dd>
           </div>
           <div>
             <dt class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">Graduate Studies</dt>
-            <dd class="mt-1 font-medium text-[var(--color-ink)]">M.Sc. Data Science &amp; ML</dd>
-            <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">Hellenic Open University (in progress)</dd>
+            <dd class="mt-1 font-semibold text-[var(--color-ink)]">M.Sc. Data Science &amp; ML</dd>
+            <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">Hellenic Open University</dd>
           </div>
         </dl>
 
-        <!-- Structured Capability Matrix -->
-        <div class="mt-10">
-          <h3 class="font-[var(--font-display)] text-[1.4rem] font-medium text-[var(--color-ink)]">
-            Technical toolkit
+        <!-- Trimmed Daily Toolkit -->
+        <div class="mt-9">
+          <h3 class="font-[var(--font-display)] text-[1.35rem] font-medium text-[var(--color-ink)]">
+            Tools I work in daily
           </h3>
-          <div class="mt-5 grid gap-8 sm:grid-cols-3">
+          <div class="mt-4 grid gap-7 sm:grid-cols-3">
             {
               TOOLKIT_GROUPS.map((group) => (
                 <div>
-                  <h4 class="border-b hairline pb-2 font-[var(--font-mono)] text-[0.82rem] font-medium text-[var(--color-ink)]">
+                  <h4 class="border-b hairline pb-2 font-[var(--font-mono)] text-[0.82rem] font-semibold text-[var(--color-ink)]">
                     {group.category}
                   </h4>
-                  <ul class="mt-3 space-y-2 text-[0.92rem] leading-[1.5] text-[var(--color-ink-muted)]">
+                  <ul class="mt-3 space-y-2 text-[0.94rem] leading-[1.5] text-[var(--color-ink-muted)]">
                     {group.items.map((item) => (
                       <li>{item}</li>
                     ))}

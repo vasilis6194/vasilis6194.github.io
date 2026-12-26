@@ -9,18 +9,22 @@
   --color-linen: #EAE6DC;
   --color-plate: #FDFCFA;
   --color-ink: #141D21;
-  --color-ink-muted: #425057;
-  --color-ink-soft: #4B5A61;
+  --color-ink-muted: #3A484F;
+  --color-ink-soft: #435259;
 
   --color-abyss: #101B1F;
   --color-abyss-elevated: #16252B;
+  --color-abyss-input: #0B1418;
   --color-abyss-ink: #F2F0EA;
-  --color-abyss-muted: #A4B8BF;
+  --color-abyss-muted: #AEC1C7;
 
   --color-teal: #176270;
   --color-teal-deep: #0F4A56;
   --color-teal-bright: #4DB3C5;
   --color-teal-tint: #E3EFF1;
+
+  --color-rust: #9D3E24;
+  --color-rust-bright: #E2856B;
 }
 
 @layer base {
@@ -55,6 +59,11 @@
     caret-color: var(--color-teal);
   }
 
+  .surface-dark input,
+  .surface-dark textarea {
+    caret-color: var(--color-teal-bright);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-teal);
     outline-offset: 3px;
@@ -77,9 +86,8 @@
   }
 }
 
-/* Structural editorial utilities */
 .container-monograph {
-  width: min(100% - 2.5rem, 78rem);
+  width: min(100% - 2.25rem, 78rem);
   margin-inline: auto;
 }
 
@@ -94,47 +102,53 @@
 }
 
 .hairline {
-  border-color: rgba(20, 29, 33, 0.13);
+  border-color: rgba(20, 29, 33, 0.16);
+}
+
+.hairline-strong {
+  border-color: rgba(20, 29, 33, 0.28);
 }
 
 .hairline-dark {
-  border-color: rgba(242, 240, 234, 0.15);
+  border-color: rgba(242, 240, 234, 0.18);
+}
+
+.input-border-dark {
+  border-color: rgba(242, 240, 234, 0.36);
 }
 
 .plate-frame {
   background-color: var(--color-plate);
-  border: 1px solid rgba(20, 29, 33, 0.13);
+  border: 1px solid rgba(20, 29, 33, 0.15);
   border-radius: 14px;
 }
 
 .plate-frame-dark {
   background-color: var(--color-abyss-elevated);
-  border: 1px solid rgba(242, 240, 234, 0.14);
+  border: 1px solid rgba(242, 240, 234, 0.2);
   border-radius: 14px;
 }
 
-/* Authored signal flow animation for the interactive architecture diagram */
-@keyframes signalFlow {
+/* Subtle editorial schematic rail pulse */
+@keyframes railPulse {
   0% {
-    stroke-dashoffset: 240;
+    transform: translateY(-100%);
     opacity: 0;
   }
-  15% {
+  20% {
     opacity: 1;
   }
   80% {
     opacity: 1;
   }
   100% {
-    stroke-dashoffset: 0;
+    transform: translateY(340%);
     opacity: 0;
   }
 }
 
-.atlas-pulse {
-  stroke-dasharray: 42 220;
-  stroke-dashoffset: 262;
-  animation: signalFlow 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.schematic-glint {
+  animation: railPulse 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 /* Range slider styling for the Hospitality Model Explorer */
@@ -144,7 +158,7 @@
   width: 100%;
   height: 4px;
   border-radius: 999px;
-  background: rgba(20, 29, 33, 0.16);
+  background: rgba(20, 29, 33, 0.2);
   cursor: pointer;
 }
 
@@ -156,7 +170,7 @@
   border-radius: 999px;
   background: var(--color-teal);
   border: 2px solid var(--color-plate);
-  box-shadow: 0 2px 6px rgba(20, 29, 33, 0.22);
+  box-shadow: 0 2px 6px rgba(20, 29, 33, 0.24);
   transition: transform 160ms ease, background-color 160ms ease;
 }
 
@@ -171,20 +185,17 @@
   border-radius: 999px;
   background: var(--color-teal);
   border: 2px solid var(--color-plate);
-  box-shadow: 0 2px 6px rgba(20, 29, 33, 0.22);
+  box-shadow: 0 2px 6px rgba(20, 29, 33, 0.24);
 }
 
-/* Respect reduced motion across the site */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .atlas-pulse {
+  .schematic-glint {
     animation: none !important;
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
-    opacity: 0.7;
+    opacity: 0;
   }
 
   *,

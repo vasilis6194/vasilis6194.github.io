@@ -2,37 +2,27 @@
 import { ARCHIVE_PROJECTS } from '../data/portfolio';
 ---
 
-<section class="pb-20 md:pb-28">
+<section class="pb-18 md:pb-26">
   <div class="container-monograph">
-    <div class="mb-8 flex flex-col gap-2 border-t hairline pt-14 md:flex-row md:items-end md:justify-between">
-      <h2 class="font-[var(--font-display)] text-[clamp(1.6rem,2.6vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--color-ink)]">
-        More analytical work
-      </h2>
-      <p class="text-[0.94rem] text-[var(--color-ink-muted)]">
-        Scraping pipelines, geospatial explorations, and ongoing experiments.
-      </p>
-    </div>
+    <h2 class="mb-7 font-[var(--font-display)] text-[clamp(1.6rem,2.6vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--color-ink)]">
+      More analytical work
+    </h2>
 
-    <div class="divide-y divide-[rgba(20,29,33,0.13)] border-y hairline">
+    <div class="divide-y divide-[rgba(20,29,33,0.16)] border-y hairline">
       {
         ARCHIVE_PROJECTS.map((item) => (
           <a
             href={item.href}
             target="_blank"
             rel="noreferrer"
-            class="group grid items-baseline gap-3 py-5 transition-colors hover:bg-[var(--color-linen)]/60 sm:px-3 md:grid-cols-12 md:gap-6"
+            class="group grid items-baseline gap-2.5 py-5 transition-colors hover:bg-[var(--color-linen)]/60 sm:px-3 md:grid-cols-12 md:gap-6"
           >
             <div class="md:col-span-4">
-              <h3 class="font-[var(--font-display)] text-[1.15rem] font-medium text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-teal)]">
+              <h3 class="font-[var(--font-display)] text-[1.25rem] font-medium text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-teal)]">
                 {item.title}
-                {item.status && (
-                  <span class="ml-2 font-[var(--font-mono)] text-[0.8125rem] font-normal text-[var(--color-teal)]">
-                    ({item.status})
-                  </span>
-                )}
               </h3>
               <span class="mt-0.5 block font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-                {item.domain}
+                {item.year} · {item.domain}
               </span>
             </div>
 
@@ -40,11 +30,11 @@ import { ARCHIVE_PROJECTS } from '../data/portfolio';
               {item.summary}
             </p>
 
-            <div class="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
+            <div class="flex items-center justify-between gap-3 pt-1 md:col-span-3 md:justify-end md:pt-0">
               <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)] md:text-right">
                 {item.stack}
               </span>
-              <span class="inline-flex shrink-0 items-center gap-1 text-[0.85rem] font-semibold text-[var(--color-teal)]">
+              <span class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[0.88rem] font-semibold text-[var(--color-teal)]">
                 <span>{item.ctaLabel}</span>
                 <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7"></path>

@@ -3,29 +3,32 @@ import { RFM_SEGMENTS } from '../data/portfolio';
 ---
 
 <section class="pb-16 md:pb-24">
-  <div class="container-monograph">
-    <!-- Plate 4 (Full-Width Reversed Editorial Spread): RFM Customer Segmentation -->
+  <div class="container-monograph space-y-14 md:space-y-18">
+    <!-- Featured Project 3: Framed Two-Column Data Plate (RFM Retail Segmentation) -->
     <article class="plate-frame overflow-hidden">
       <div class="grid items-stretch lg:grid-cols-12">
-        <!-- Left (5 cols): Editorial Breakdown & Links -->
         <div class="flex flex-col justify-between border-b hairline p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-10">
           <div>
             <p class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">
-              3,911 retail accounts · K-Means RFM
+              Mar 2025 · 3,911 retail accounts
             </p>
-            <h3 class="mt-2.5 font-[var(--font-display)] text-[clamp(1.55rem,2.3vw,2.05rem)] font-medium leading-[1.16] tracking-[-0.02em] text-[var(--color-ink)]">
+            <h3 class="mt-2 font-[var(--font-display)] text-[clamp(1.55rem,2.3vw,2.05rem)] font-medium leading-[1.16] tracking-[-0.02em] text-[var(--color-ink)]">
               RFM Customer Segmentation for Retail
             </h3>
 
             <p class="mt-4 text-[0.98rem] leading-[1.64] text-[var(--color-ink-muted)]">
-              Transformed transactional invoice data into Recency, Frequency, and Monetary features and segmented 3,911
-              retail accounts into four behavioral cohorts. The published Power BI report surfaced an immediate
-              retention priority: the 14.2% of customers flagged at Churn Risk account for €1.00M, the largest revenue
-              block across the entire store.
+              Converted raw invoice rows into Recency, Frequency, and Monetary features and segmented 3,911 retail
+              accounts with K-Means clustering inside an interactive Power BI report.
+            </p>
+
+            <p class="mt-4 border-t hairline pt-4 text-[0.93rem] leading-[1.58] text-[var(--color-ink)]">
+              <span class="font-[var(--font-mono)] text-[0.8125rem] font-medium text-[var(--color-rust)]">Key finding:</span>
+              The 14.2% Churn Risk cohort held €1.00M, more revenue than the Loyal segment, which changed the retention
+              priority immediately.
             </p>
           </div>
 
-          <div class="mt-8 space-y-4 border-t hairline pt-6">
+          <div class="mt-7 space-y-4 border-t hairline pt-5">
             <div class="flex flex-wrap items-center gap-4">
               <a
                 href="https://app.powerbi.com/view?r=eyJrIjoiZGU5NDYyODgtMTc3NC00OTZiLWFkN2ItNDlmOTA3MjBjMGRjIiwidCI6IjI1Y2UwMjYxLWJiZDYtNDljZC1hMWUyLTU0MjYwODg2ZDE1OSJ9"
@@ -43,18 +46,18 @@ import { RFM_SEGMENTS } from '../data/portfolio';
                 href="https://github.com/vasilis6194/Customer-Segmentation-Retail-Shop"
                 target="_blank"
                 rel="noreferrer"
-                class="text-[0.92rem] font-semibold text-[var(--color-ink)] underline decoration-[rgba(20,29,33,0.3)] hover:text-[var(--color-teal)]"
+                class="text-[0.92rem] font-semibold text-[var(--color-ink)] underline decoration-[rgba(20,29,33,0.34)] hover:text-[var(--color-teal)]"
               >
                 GitHub repository
               </a>
             </div>
             <span class="block font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-              Python · Pandas · Scikit-learn · Matplotlib · Power BI
+              Python · Scikit-learn · Power BI
             </span>
           </div>
         </div>
 
-        <!-- Right (7 cols): Verified Interactive RFM Data Plate -->
+        <!-- Interactive Verified RFM Bar Chart -->
         <div class="flex flex-col justify-between bg-[var(--color-paper)] p-6 sm:p-8 lg:col-span-7 lg:p-10">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-3 border-b hairline pb-4">
@@ -74,14 +77,14 @@ import { RFM_SEGMENTS } from '../data/portfolio';
                   type="button"
                   data-rfm-metric="customers"
                   aria-pressed="false"
-                  class="rfm-btn rounded-full border hairline bg-[var(--color-plate)] px-3.5 py-1.5 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)]"
+                  class="rfm-btn rounded-full border hairline-strong bg-[var(--color-plate)] px-3.5 py-1.5 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)]"
                 >
                   Customer share
                 </button>
               </div>
             </div>
 
-            <div class="mt-6 space-y-5" id="rfm-bars">
+            <div class="mt-5 space-y-4.5" id="rfm-bars">
               {
                 RFM_SEGMENTS.map((seg, i) => (
                   <div
@@ -96,13 +99,13 @@ import { RFM_SEGMENTS } from '../data/portfolio';
                         €{seg.monetaryEurM.toFixed(2)}M ({seg.sharePct}%)
                       </span>
                     </div>
-                    <div class="h-3 w-full overflow-hidden rounded-full bg-[rgba(20,29,33,0.09)]">
+                    <div class="h-3 w-full overflow-hidden rounded-full bg-[rgba(20,29,33,0.1)]">
                       <div
                         class="rfm-bar h-full rounded-full transition-[width] duration-300 ease-out"
-                        style={`width: ${Math.round((seg.monetaryEurM / 1.0) * 100)}%; background-color: ${i === 0 ? '#176270' : i === 1 ? '#2F7F8E' : i === 2 ? '#5A9AA6' : '#8FA4AA'};`}
+                        style={`width: ${Math.round((seg.monetaryEurM / 1.0) * 100)}%; background-color: ${i === 0 ? '#9D3E24' : i === 1 ? '#176270' : i === 2 ? '#3F8E9C' : '#85989F'};`}
                       />
                     </div>
-                    <p class="mt-1.5 text-[0.84rem] text-[var(--color-ink-soft)]">
+                    <p class="mt-1.5 text-[0.86rem] text-[var(--color-ink-soft)]">
                       {seg.note}
                     </p>
                   </div>
@@ -112,8 +115,69 @@ import { RFM_SEGMENTS } from '../data/portfolio';
           </div>
 
           <p class="mt-6 border-t hairline pt-4 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-            Verified figures from the published retail RFM Power BI report (€3.47M total across 3,911 customers).
+            Verified figures from the published Power BI report (€3.47M total across 3,911 customers).
           </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Featured Project 4: Compact Horizontal Editorial Strip (breaks tall-card monotony) -->
+    <article class="grid items-center gap-8 border-y hairline py-9 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-7">
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h3 class="font-[var(--font-display)] text-[clamp(1.45rem,2.2vw,1.85rem)] font-medium leading-[1.18] tracking-[-0.02em] text-[var(--color-ink)]">
+            Churnflix: Bank Churn Prediction App
+          </h3>
+          <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">
+            Feb 2025
+          </span>
+        </div>
+
+        <p class="mt-3 max-w-[58ch] text-[0.98rem] leading-[1.6] text-[var(--color-ink-muted)]">
+          Full-stack XGBoost churn classifier with an interactive React dashboard, FastAPI inference backend, and Docker
+          Compose setup. Built to practice shipping an imbalanced classification model as a working web app rather than
+          stopping at a notebook evaluation.
+        </p>
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
+            XGBoost · FastAPI · React · Docker Compose
+          </span>
+          <a
+            href="https://github.com/vasilis6194/Bank-Churn-Prediction-App"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[0.92rem] font-semibold text-[var(--color-teal)] underline decoration-[rgba(23,98,112,0.38)] hover:text-[var(--color-teal-deep)]"
+          >
+            <span>View on GitHub</span>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Compact Observed Class-Split Bar -->
+      <div class="lg:col-span-5">
+        <span class="block text-[0.9rem] font-semibold text-[var(--color-ink)]">
+          Observed dataset retention split
+        </span>
+        <div
+          class="mt-3 flex h-3.5 w-full overflow-hidden rounded-full bg-[rgba(20,29,33,0.1)]"
+          role="img"
+          aria-label="79.6 percent retained customers versus 20.4 percent churned customers"
+        >
+          <div class="h-full bg-[var(--color-ink)]" style="width: 79.6%"></div>
+          <div class="h-full bg-[var(--color-rust)]" style="width: 20.4%"></div>
+        </div>
+        <div class="mt-3 flex items-baseline justify-between gap-4 text-[0.9rem]">
+          <span class="font-[var(--font-mono)] text-[var(--color-ink)] tabular-nums">
+            <strong>79.6%</strong> retained
+          </span>
+          <span class="font-[var(--font-mono)] text-[var(--color-rust)] tabular-nums">
+            <strong>20.4%</strong> churned
+          </span>
         </div>
       </div>
     </article>
@@ -138,7 +202,7 @@ import { RFM_SEGMENTS } from '../data/portfolio';
         b.classList.toggle('bg-[var(--color-plate)]', !active);
         b.classList.toggle('text-[var(--color-ink-muted)]', !active);
         b.classList.toggle('border', !active);
-        b.classList.toggle('hairline', !active);
+        b.classList.toggle('hairline-strong', !active);
       });
 
       if (rfmCaption) {
