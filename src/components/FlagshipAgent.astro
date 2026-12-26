@@ -1,94 +1,74 @@
 ---
 ---
 
-<section id="work" class="border-y hairline bg-[var(--color-linen)] py-18 md:py-26">
+<!-- Featured Project 1: Open Full-Width Editorial Spread directly on Linen (no outer card shell) -->
+<section id="work" class="border-y hairline bg-[var(--color-linen)] py-16 md:py-24">
   <div class="container-monograph">
-    <div class="mb-10">
-      <h2 class="font-[var(--font-display)] text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
-        Selected work
-      </h2>
-    </div>
+    <h2 class="mb-10 font-[var(--font-display)] text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--color-ink)]">
+      Selected work
+    </h2>
 
-    <!-- Flagship Plate 1: Full-Width Asymmetric Feature Spread -->
-    <article class="plate-frame overflow-hidden">
-      <div class="grid items-stretch lg:grid-cols-12">
-        <!-- Real Product Screenshot Specimen -->
-        <div class="border-b hairline bg-[var(--color-paper)] p-4 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0">
+    <article class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <!-- Zoomed Real UI Capture -->
+      <div class="lg:col-span-7">
+        <div class="overflow-hidden rounded-[12px] border hairline bg-[var(--color-plate)] shadow-[0_12px_32px_rgba(20,29,33,0.08)]">
           <img
-            src="/images/projects/social-media-agent-ui.png"
-            alt="Hospitality Social Agent web interface displaying generated social media posts with tailored captions and hashtags"
-            width="950"
-            height="912"
+            src="/images/projects/social-media-agent-focus.webp"
+            alt="Hospitality Social Agent web interface showing the Booking.com URL form and generated image-matched social posts"
+            width="932"
+            height="739"
             loading="eager"
-            class="block h-auto w-full rounded-[8px] border hairline object-cover object-top"
+            class="block h-auto w-full object-cover object-top"
           />
         </div>
+      </div>
 
-        <!-- Editorial Narrative & Architecture -->
-        <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-10">
-          <div>
-            <p class="font-[var(--font-mono)] text-[0.8rem] text-[var(--color-teal)]">
-              Google 5-Day AI Agents Intensive · Capstone
-            </p>
-            <h3 class="mt-2.5 font-[var(--font-display)] text-[clamp(1.6rem,2.4vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--color-ink)]">
-              Hospitality Social Media AI Agent
-            </h3>
+      <!-- Concise Narrative + Personal Build Note -->
+      <div class="lg:col-span-5">
+        <p class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal)]">
+          Nov 2025 · Google 5-Day AI Agents Intensive
+        </p>
+        <h3 class="mt-2 font-[var(--font-display)] text-[clamp(1.65rem,2.5vw,2.25rem)] font-medium leading-[1.14] tracking-[-0.02em] text-[var(--color-ink)]">
+          Hospitality Social Media AI Agent
+        </h3>
 
-            <p class="mt-5 text-[1rem] leading-[1.64] text-[var(--color-ink-muted)]">
-              Hotel marketing teams spend hours reading listing pages, sorting property photos, and writing repetitive
-              social captions that miss what appears in each photo. This multi-agent pipeline takes a Booking.com URL
-              and an optional hotel site, extracts structured property details and photos, inspects each photo with
-              Gemini Vision, and outputs publish-ready captions and hashtags.
-            </p>
+        <p class="mt-4 text-[1rem] leading-[1.64] text-[var(--color-ink-muted)]">
+          Multi-agent pipeline built with Google ADK and Gemini Vision. Give it a Booking.com listing URL and optional
+          hotel site; it scrapes structured details and photos, inspects each photo with Vision, and serves ready-to-copy
+          social captions from Cloud Run to a React UI.
+        </p>
 
-            <dl class="mt-7 space-y-3.5 border-t hairline pt-6 text-[0.94rem]">
-              <div class="grid grid-cols-12 gap-2">
-                <dt class="col-span-4 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-                  Orchestration
-                </dt>
-                <dd class="col-span-8 text-[var(--color-ink)]">
-                  Google Agent Development Kit (ADK) with Playwright scraper and Vision sub-agents
-                </dd>
-              </div>
-              <div class="grid grid-cols-12 gap-2">
-                <dt class="col-span-4 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-                  Delivery
-                </dt>
-                <dd class="col-span-8 text-[var(--color-ink)]">
-                  Cloud Run FastAPI backend serving a Vite + React copy-ready UI
-                </dd>
-              </div>
-              <div class="grid grid-cols-12 gap-2">
-                <dt class="col-span-4 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-                  Core stack
-                </dt>
-                <dd class="col-span-8 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink)]">
-                  Python · Google ADK · Gemini · Playwright · Cloud Run · React
-                </dd>
-              </div>
-            </dl>
-          </div>
+        <div class="mt-5 border-t hairline pt-4">
+          <p class="text-[0.94rem] leading-[1.58] text-[var(--color-ink)]">
+            <span class="font-[var(--font-mono)] text-[0.8125rem] font-medium text-[var(--color-rust)]">Build note:</span>
+            Prompting Gemini was the easy half. Most of the real engineering went into keeping Playwright scraping steady
+            across messy listing pages and preventing captions from hallucinating amenities not in the photo.
+          </p>
+        </div>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3 border-t hairline pt-6">
-            <a
-              href="https://github.com/vasilis6194/social-media-agent-for-hospitality"
-              target="_blank"
-              rel="noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[var(--color-ink)] px-5 py-2.5 text-[0.9rem] font-medium text-[var(--color-plate)] transition-colors hover:bg-[var(--color-teal)]"
-            >
-              <span>Inspect repository</span>
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7"></path>
-                <path d="M7 7h10v10"></path>
-              </svg>
-            </a>
-            <a
-              href="#demos"
-              class="inline-flex items-center gap-2 rounded-full border hairline bg-[var(--color-paper)] px-5 py-2.5 text-[0.9rem] font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-teal)] hover:text-[var(--color-teal)]"
-            >
-              Watch walkthrough
-            </a>
-          </div>
+        <p class="mt-5 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
+          Python · Google ADK · Gemini · Playwright · Cloud Run · React
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="https://github.com/vasilis6194/social-media-agent-for-hospitality"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-[var(--color-ink)] px-5 py-2.5 text-[0.9rem] font-medium text-[var(--color-plate)] transition-colors hover:bg-[var(--color-teal)]"
+          >
+            <span>Inspect repository</span>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+          <a
+            href="#demos"
+            class="inline-flex items-center rounded-full border hairline-strong bg-[var(--color-plate)] px-5 py-2.5 text-[0.9rem] font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-teal)] hover:text-[var(--color-teal)]"
+          >
+            Watch walkthrough
+          </a>
         </div>
       </div>
     </article>
