@@ -35,7 +35,7 @@ import { VIDEO_DEMOS } from '../data/portfolio';
                     <path d="M8 5.14v14l11-7-11-7Z"></path>
                   </svg>
                 </span>
-                <span class="rounded-full bg-[rgba(16,27,31,0.86)] px-4 py-1.5 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-abyss-ink)]">
+                <span class="rounded-full bg-[rgba(16,27,31,0.88)] px-4 py-1.5 text-[0.84rem] font-medium text-[var(--color-abyss-ink)]">
                   Play demo video
                 </span>
               </button>
@@ -43,9 +43,10 @@ import { VIDEO_DEMOS } from '../data/portfolio';
 
             <div class="flex flex-1 flex-col justify-between p-6">
               <div>
-                <p class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-teal-bright)]">
-                  {demo.context}
-                </p>
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.84rem] font-medium text-[var(--color-teal-bright)]">
+                  <span>{demo.date}</span>
+                  <span class="text-[var(--color-abyss-muted)]">{demo.context}</span>
+                </div>
                 <h3 class="mt-2 font-[var(--font-display)] text-[1.35rem] font-medium leading-[1.22] text-[var(--color-abyss-ink)]">
                   {demo.title}
                 </h3>

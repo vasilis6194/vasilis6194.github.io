@@ -21,18 +21,19 @@ import { ARCHIVE_PROJECTS } from '../data/portfolio';
               <h3 class="font-[var(--font-display)] text-[1.25rem] font-medium text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-teal)]">
                 {item.title}
               </h3>
-              <span class="mt-0.5 block font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-                {item.year} · {item.domain}
-              </span>
+              <div class="mt-1 flex flex-wrap gap-x-3 text-[0.84rem] text-[var(--color-ink-soft)]">
+                <span>{item.year}</span>
+                <span>{item.domain}</span>
+              </div>
             </div>
 
             <p class="text-[0.94rem] leading-[1.58] text-[var(--color-ink-muted)] md:col-span-5">
               {item.summary}
             </p>
 
-            <div class="flex items-center justify-between gap-3 pt-1 md:col-span-3 md:justify-end md:pt-0">
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1 md:col-span-3 md:justify-end md:pt-0">
               <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)] md:text-right">
-                {item.stack}
+                {item.stack.join(', ')}
               </span>
               <span class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[0.88rem] font-semibold text-[var(--color-teal)]">
                 <span>{item.ctaLabel}</span>

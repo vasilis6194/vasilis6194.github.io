@@ -10,14 +10,14 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
         <h1
           class="font-[var(--font-display)] text-[clamp(2.35rem,5.2vw,4.35rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[var(--color-ink)]"
         >
-          Applied ML, cloud data, and AI agents.
+          Applied ML, cloud data, and AI agents
         </h1>
 
-        <p class="mt-6 max-w-[56ch] text-[1.08rem] leading-[1.64] text-[var(--color-ink-muted)] sm:text-[1.125rem]">
+        <p class="mt-6 max-w-[54ch] text-[1.08rem] leading-[1.64] text-[var(--color-ink-muted)] sm:text-[1.125rem]">
           I am <strong class="font-semibold text-[var(--color-ink)]">{PROFILE.name}</strong>, a Data Scientist at{' '}
-          <strong class="font-semibold text-[var(--color-ink)]">{PROFILE.company}</strong> and Data Science Instructor
-          at <strong class="font-semibold text-[var(--color-ink)]">{PROFILE.academy}</strong> in {PROFILE.location}.
-          I build forecasting models behind production APIs, automate Google Cloud pipelines, and ship multi-agent AI tools.
+          <strong class="font-semibold text-[var(--color-ink)]">{PROFILE.company}</strong> and Instructor at{' '}
+          <strong class="font-semibold text-[var(--color-ink)]">{PROFILE.academy}</strong>. I build forecasting models
+          behind production APIs, run Google Cloud analytics pipelines, and ship multi-agent AI tools.
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3.5">
@@ -39,37 +39,39 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
           </a>
         </div>
 
-        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t hairline pt-5 text-[0.9rem] text-[var(--color-ink-muted)]">
-          <span class="font-[var(--font-mono)] text-[0.82rem] text-[var(--color-ink)]">
-            {PROFILE.company} · {PROFILE.academy}
-          </span>
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t hairline pt-5 text-[0.92rem]">
           <a
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
-            class="font-medium text-[var(--color-ink-muted)] underline decoration-[rgba(20,29,33,0.3)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
+            class="font-medium text-[var(--color-ink)] underline decoration-[rgba(20,29,33,0.3)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
           >
-            GitHub (@vasilis6194)
+            GitHub
           </a>
           <a
             href={PROFILE.linkedin}
             target="_blank"
             rel="noreferrer"
-            class="font-medium text-[var(--color-ink-muted)] underline decoration-[rgba(20,29,33,0.3)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
+            class="font-medium text-[var(--color-ink)] underline decoration-[rgba(20,29,33,0.3)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
           >
             LinkedIn
+          </a>
+          <a
+            href={`mailto:${PROFILE.email}`}
+            class="font-medium text-[var(--color-ink-muted)] underline decoration-[rgba(20,29,33,0.28)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
+          >
+            {PROFILE.email}
           </a>
         </div>
       </div>
 
-      <!-- Right: Editorial 3-Stage Architecture Schematic (readable at every width, zero orphan tab wrap) -->
+      <!-- Right: Clean 3-Stage Architecture Schematic (URL-persisted tabs, zero pulsing dots) -->
       <div class="lg:col-span-5">
         <div
           id="system-atlas"
           class="plate-frame overflow-hidden"
           data-active-track="agents"
         >
-          <!-- Equal-width 3-column segmented tab bar: stays on 1 crisp row at 375px, 540px, and 1440px -->
           <div class="border-b hairline bg-[var(--color-linen)]/65 p-2">
             <div role="tablist" aria-label="Engineering architecture domains" class="grid grid-cols-3 gap-1">
               {
@@ -82,7 +84,7 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
                     aria-controls={`panel-${track.id}`}
                     data-track-btn={track.id}
                     class:list={[
-                      'atlas-tab rounded-[9px] px-2 py-2 text-center text-[0.8rem] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors sm:text-[0.84rem]',
+                      'atlas-tab rounded-[9px] px-2 py-2 text-center text-[0.82rem] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors sm:text-[0.86rem]',
                       idx === 0
                         ? 'bg-[var(--color-ink)] text-[var(--color-plate)]'
                         : 'text-[var(--color-ink-muted)] hover:bg-[var(--color-plate)]/80 hover:text-[var(--color-ink)]',
@@ -108,11 +110,10 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
                   {track.summary}
                 </p>
 
-                <!-- Clean 3-Stage Editorial Schematic with animated hairline rail -->
                 <ol class="relative mt-5 space-y-4 pl-6">
                   <div
                     aria-hidden="true"
-                    class="absolute top-2 bottom-2 left-[7px] w-[2px] overflow-hidden rounded-full bg-[rgba(20,29,33,0.14)]"
+                    class="absolute top-2 bottom-2 left-[7px] w-[2px] overflow-hidden rounded-full bg-[rgba(20,29,33,0.16)]"
                   >
                     <div class="schematic-glint h-12 w-full rounded-full bg-gradient-to-b from-transparent via-[var(--color-teal)] to-transparent"></div>
                   </div>
@@ -131,7 +132,7 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
                         ]}
                       />
                       <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                        <span class="font-[var(--font-mono)] text-[0.8125rem] font-medium text-[var(--color-teal)]">
+                        <span class="text-[0.84rem] font-semibold text-[var(--color-teal)]">
                           {stage.role}
                         </span>
                         <span class="text-[0.96rem] font-semibold text-[var(--color-ink)]">
@@ -145,14 +146,11 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
                   ))}
                 </ol>
 
-                <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t hairline pt-4">
-                  <span class="font-[var(--font-mono)] text-[0.8125rem] font-medium text-[var(--color-ink)]">
-                    {track.outputLabel}
-                  </span>
-                  <span class="font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
-                    {track.stack.join(' · ')}
-                  </span>
-                </div>
+                <ul class="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 border-t hairline pt-4 font-[var(--font-mono)] text-[0.8125rem] text-[var(--color-ink-soft)]">
+                  {track.stack.map((tech) => (
+                    <li>{tech}</li>
+                  ))}
+                </ul>
               </div>
             ))
           }
@@ -166,9 +164,10 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
   const atlas = document.getElementById('system-atlas');
   const tabs = document.querySelectorAll<HTMLButtonElement>('[data-track-btn]');
   const panels = document.querySelectorAll<HTMLElement>('[data-track-panel]');
+  const validTracks = new Set(['agents', 'ml', 'data']);
 
-  function activateTrack(id: string) {
-    if (!atlas) return;
+  function activateTrack(id: string, syncUrl = true) {
+    if (!atlas || !validTracks.has(id)) return;
     atlas.dataset.activeTrack = id;
     tabs.forEach((tab) => {
       const selected = tab.dataset.trackBtn === id;
@@ -180,11 +179,26 @@ import { PROFILE, SYSTEM_TRACKS } from '../data/portfolio';
     panels.forEach((panel) => {
       panel.classList.toggle('hidden', panel.dataset.trackPanel !== id);
     });
+
+    if (syncUrl) {
+      const url = new URL(window.location.href);
+      if (id === 'agents') {
+        url.searchParams.delete('track');
+      } else {
+        url.searchParams.set('track', id);
+      }
+      window.history.replaceState({}, '', url);
+    }
+  }
+
+  const initialTrack = new URLSearchParams(window.location.search).get('track');
+  if (initialTrack && validTracks.has(initialTrack)) {
+    activateTrack(initialTrack, false);
   }
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      if (tab.dataset.trackBtn) activateTrack(tab.dataset.trackBtn);
+      if (tab.dataset.trackBtn) activateTrack(tab.dataset.trackBtn, true);
     });
   });
 </script>
