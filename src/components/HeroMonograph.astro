@@ -22,7 +22,17 @@ const copy = getCopy(lang);
         </h1>
 
         <p class="mt-6 max-w-[54ch] text-[1.08rem] leading-[1.64] text-[var(--color-ink-muted)] sm:text-[1.125rem]">
-          {copy.hero.bioBeforeName}<strong class="font-semibold text-[var(--color-ink)]">{copy.profileName}</strong>{copy.hero.bioAfterName}<strong class="font-semibold text-[var(--color-ink)]">{PROFILE.company}</strong>{copy.hero.bioAfterCompany}<strong class="font-semibold text-[var(--color-ink)]">{PROFILE.academy}</strong>{copy.hero.bioAfterAcademy}
+          {copy.hero.bioBeforeName}<strong class="font-semibold text-[var(--color-ink)]">{copy.profileName}</strong>{copy.hero.bioAfterName}<a
+            href={PROFILE.companyUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="font-semibold text-[var(--color-ink)] underline decoration-[rgba(20,29,33,0.3)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
+          >{PROFILE.company}</a>{copy.hero.bioAfterCompany}<a
+            href={PROFILE.academyUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="font-semibold text-[var(--color-ink)] underline decoration-[rgba(20,29,33,0.3)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
+          >{PROFILE.academy}</a>{copy.hero.bioAfterAcademy}
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3.5">

@@ -40,10 +40,20 @@ const about = copy.about;
 
         <div class="mt-5 max-w-[62ch] space-y-4 text-[1.02rem] leading-[1.68] text-[var(--color-ink-muted)]">
           <p>
-            {about.p1Start}<strong class="font-semibold text-[var(--color-ink)]">{PROFILE.company}</strong>{about.p1AfterCompany}
+            {about.p1Start}<a
+              href={PROFILE.companyUrl}
+              target="_blank"
+              rel="noreferrer"
+              class="font-semibold text-[var(--color-ink)] underline decoration-[rgba(20,29,33,0.3)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
+            >{PROFILE.company}</a>{about.p1AfterCompany}
           </p>
           <p>
-            {about.p2Start}<strong class="font-semibold text-[var(--color-ink)]">{PROFILE.academy}</strong>{about.p2AfterAcademy}<strong class="font-semibold text-[var(--color-ink)]">{about.p2Degree}</strong>{about.p2AfterDegree}
+            {about.p2Start}<a
+              href={PROFILE.academyUrl}
+              target="_blank"
+              rel="noreferrer"
+              class="font-semibold text-[var(--color-ink)] underline decoration-[rgba(20,29,33,0.3)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
+            >{PROFILE.academy}</a>{about.p2AfterAcademy}<strong class="font-semibold text-[var(--color-ink)]">{about.p2Degree}</strong>{about.p2AfterDegree}
           </p>
         </div>
 
@@ -51,13 +61,32 @@ const about = copy.about;
         <dl class="mt-8 grid gap-5 border-y hairline py-6 sm:grid-cols-3">
           <div>
             <dt class="text-[0.84rem] font-semibold text-[var(--color-teal)]">{about.ledger.industryLabel}</dt>
-            <dd class="mt-1 font-semibold text-[var(--color-ink)]">{about.ledger.industryTitle}</dd>
+            <dd class="mt-1 font-semibold text-[var(--color-ink)]">
+              Data Scientist,{' '}
+              <a
+                href={PROFILE.companyUrl}
+                target="_blank"
+                rel="noreferrer"
+                class="underline decoration-[rgba(20,29,33,0.3)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
+              >
+                {PROFILE.company}
+              </a>
+            </dd>
             <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">{about.ledger.industrySub}</dd>
           </div>
           <div>
             <dt class="text-[0.84rem] font-semibold text-[var(--color-teal)]">{about.ledger.teachingLabel}</dt>
             <dd class="mt-1 font-semibold text-[var(--color-ink)]">{about.ledger.teachingTitle}</dd>
-            <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">{about.ledger.teachingSub}</dd>
+            <dd class="text-[0.88rem] text-[var(--color-ink-soft)]">
+              <a
+                href={PROFILE.academyUrl}
+                target="_blank"
+                rel="noreferrer"
+                class="underline decoration-[rgba(20,29,33,0.28)] transition-colors hover:text-[var(--color-teal)] hover:decoration-[var(--color-teal)]"
+              >
+                {about.ledger.teachingSub}
+              </a>
+            </dd>
           </div>
           <div>
             <dt class="text-[0.84rem] font-semibold text-[var(--color-teal)]">{about.ledger.gradLabel}</dt>
